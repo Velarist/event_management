@@ -1,0 +1,65 @@
+/* ===========================
+   Sponsor Marquee Styles
+   =========================== */
+
+.sponsor-marquee-wrapper {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+    padding: 1.5rem 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.sponsor-marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: sponsor-scroll var(--marquee-speed, 30s) linear infinite;
+    will-change: transform;
+}
+
+.sponsor-marquee-wrapper:hover .sponsor-marquee-track {
+    animation-play-state: paused;
+}
+
+.sponsor-marquee-item {
+    flex: 0 0 auto;
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sponsor-marquee-item img {
+    max-height: 60px;
+    width: auto;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.sponsor-marquee-item img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+@keyframes sponsor-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Responsive: perkecil logo di layar kecil */
+@media (max-width: 640px) {
+    .sponsor-marquee-item {
+        padding: 0 1.5rem;
+    }
+    .sponsor-marquee-item img {
+        max-height: 40px;
+    }
+}

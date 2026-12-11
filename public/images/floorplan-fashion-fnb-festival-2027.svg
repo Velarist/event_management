@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 900" role="img" aria-labelledby="title description">
+  <title id="title">Fashion &amp; F&amp;B Festival 2027 floor plan</title>
+  <desc id="description">Thirty booths, F&amp;B booths 1 to 15 on the left and Fashion booths 16 to 30 on the right.</desc>
+  <style>
+    text{font-family:Arial,sans-serif;text-anchor:middle}
+    .background{fill:#fff}
+    .hall-line{stroke:#8b5cf6;stroke-width:3}
+    .center-line{stroke:#9c8e86;stroke-opacity:.4;stroke-dasharray:4 6}
+    .section{font-size:12px;font-weight:700;text-anchor:start}
+    .fb-title{fill:#b85b08}
+    .fashion-title{fill:#7041d5}
+    .stage rect{fill:#8fd36a;stroke:#fff;stroke-width:2}
+    .stage text{fill:#17350a;font-size:13px;font-weight:700;letter-spacing:2px}
+    .marker rect{fill:#7d6459;stroke:#fff;stroke-width:2}
+    .marker text{fill:#fff;font-size:13px;font-weight:700}
+    .fb rect{fill:#fde4c8;stroke:#f08a24;stroke-width:2}
+    .fashion rect{fill:#e7defd;stroke:#8b5cf6;stroke-width:2}
+    .booth text{fill:#25201d;font-size:13px;font-weight:700}
+    .gate-red{fill:#a40f0f}
+    .gate-bar{fill:#ee1c1c}
+    .gate-light{fill:#f4e9df}
+    .gate-post{fill:#f2cfa0;stroke:#e5791c;stroke-width:3}
+    .gate-base{fill:#201818}
+    .gate-mark{fill:#d6453a}
+    .entrance{fill:#6f6660;font-size:10px;font-weight:700}
+  </style>
+  <rect class="background" width="454" height="900" rx="14"/>
+  <text x="12" y="184" text-anchor="start" fill="#25201d" font-size="16" font-weight="700">FASHION &amp; F&amp;B FESTIVAL · JAKARTA 2027</text>
+  <line class="hall-line" x1="0" y1="5" x2="389" y2="5"/>
+  <g class="stage">
+    <rect x="2" y="4" width="173" height="154" rx="4"/>
+    <text transform="translate(103 81) rotate(-90)">PODIUM</text>
+    <rect x="389" y="0" width="65" height="165" rx="4"/>
+    <text transform="translate(414 82) rotate(90)">TRIBUN</text>
+  </g>
+  <text class="section fb-title" x="40" y="210">F&amp;B</text>
+  <text class="section fashion-title" x="315" y="210">FASHION</text>
+  <line class="center-line" x1="235" y1="200" x2="235" y2="720"/>
+  <g class="marker"><rect x="40" y="223" width="58" height="52"/><text x="69" y="253">P1</text></g>
+  <g class="marker"><rect x="40" y="438" width="58" height="30"/><text x="69" y="457">P2</text></g>
+  <g class="marker"><rect x="40" y="685" width="58" height="52"/><text x="69" y="714">P3</text></g>
+  <g class="marker"><rect x="315" y="227" width="58" height="55"/><text x="344" y="259">P4</text></g>
+  <g class="marker"><rect x="315" y="402" width="58" height="38"/><text x="344" y="425">P5</text></g>
+  <g class="marker"><rect x="315" y="627" width="58" height="48"/><text x="344" y="655">P6</text></g>
+
+  <g class="booth fb"><rect x="40" y="285" width="58" height="50"/><text x="69" y="314">1</text></g>
+  <g class="booth fb"><rect x="40" y="335" width="58" height="48"/><text x="69" y="363">2</text></g>
+  <g class="booth fb"><rect x="40" y="383" width="58" height="52"/><text x="69" y="413">3</text></g>
+  <g class="booth fb"><rect x="40" y="468" width="58" height="50"/><text x="69" y="497">4</text></g>
+  <g class="booth fb"><rect x="40" y="518" width="58" height="49"/><text x="69" y="547">5</text></g>
+  <g class="booth fb"><rect x="40" y="596" width="58" height="44"/><text x="69" y="622">6</text></g>
+  <g class="booth fb"><rect x="40" y="640" width="58" height="45"/><text x="69" y="667">7</text></g>
+  <g class="booth fb"><rect x="98" y="223" width="58" height="58"/><text x="127" y="257">8</text></g>
+  <g class="booth fb"><rect x="98" y="281" width="58" height="49"/><text x="127" y="310">9</text></g>
+  <g class="booth fb"><rect x="98" y="330" width="58" height="53"/><text x="127" y="361">10</text></g>
+  <g class="booth fb"><rect x="98" y="383" width="58" height="52"/><text x="127" y="413">11</text></g>
+  <g class="booth fb"><rect x="98" y="468" width="58" height="50"/><text x="127" y="497">12</text></g>
+  <g class="booth fb"><rect x="98" y="518" width="58" height="49"/><text x="127" y="547">13</text></g>
+  <g class="booth fb"><rect x="98" y="596" width="58" height="50"/><text x="127" y="625">14</text></g>
+  <g class="booth fb"><rect x="98" y="646" width="58" height="52"/><text x="127" y="676">15</text></g>
+
+  <g class="booth fashion"><rect x="315" y="282" width="58" height="58"/><text x="344" y="316">16</text></g>
+  <g class="booth fashion"><rect x="315" y="340" width="58" height="62"/><text x="344" y="376">17</text></g>
+  <g class="booth fashion"><rect x="315" y="440" width="58" height="57"/><text x="344" y="473">18</text></g>
+  <g class="booth fashion"><rect x="315" y="497" width="58" height="58"/><text x="344" y="531">19</text></g>
+  <g class="booth fashion"><rect x="315" y="555" width="58" height="52"/><text x="344" y="585">20</text></g>
+  <g class="booth fashion"><rect x="315" y="675" width="58" height="65"/><text x="344" y="713">21</text></g>
+  <g class="booth fashion"><rect x="373" y="227" width="57" height="53"/><text x="401.5" y="258">22</text></g>
+  <g class="booth fashion"><rect x="373" y="280" width="57" height="55"/><text x="401.5" y="312">23</text></g>
+  <g class="booth fashion"><rect x="373" y="335" width="57" height="55"/><text x="401.5" y="367">24</text></g>
+  <g class="booth fashion"><rect x="373" y="390" width="57" height="45"/><text x="401.5" y="416">25</text></g>
+  <g class="booth fashion"><rect x="373" y="442" width="57" height="55"/><text x="401.5" y="474">26</text></g>
+  <g class="booth fashion"><rect x="373" y="497" width="57" height="56"/><text x="401.5" y="530">27</text></g>
+  <g class="booth fashion"><rect x="373" y="553" width="57" height="54"/><text x="401.5" y="585">28</text></g>
+  <g class="booth fashion"><rect x="373" y="625" width="57" height="55"/><text x="401.5" y="657">29</text></g>
+  <g class="booth fashion"><rect x="373" y="680" width="57" height="60"/><text x="401.5" y="715">30</text></g>
+
+  <g>
+    <rect class="gate-red" x="167" y="729" width="127" height="22" rx="10"/>
+    <rect class="gate-bar" x="137" y="745" width="187" height="12"/>
+    <rect class="gate-light" x="137" y="757" width="187" height="10"/>
+    <rect class="gate-post" x="143" y="765" width="20" height="70"/>
+    <rect class="gate-post" x="297" y="765" width="20" height="70"/>
+    <rect class="gate-base" x="129" y="838" width="40" height="38"/>
+    <rect class="gate-base" x="283" y="838" width="40" height="38"/>
+    <rect class="gate-mark" x="135" y="844" width="28" height="26"/>
+    <rect class="gate-mark" x="289" y="844" width="28" height="26"/>
+    <text class="entrance" x="230" y="895">ENTRANCE</text>
+  </g>
+</svg>

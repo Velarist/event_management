@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --color-primary: #241815;
+    --color-accent: #d65b48;
+    --color-highlight: #bd6b35;
+    --color-ink: #171110;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fbf8f3;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-serif);
+}
+
+::selection {
+    color: #fff;
+    background: #d65b48;
+}
+
+.event-image-header > svg {
+    display: none;
+}
+
+.event-image-header {
+    aspect-ratio: 16 / 9;
+    min-height: 330px;
+    background: #eee5db;
+}
+
+.event-image-header img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background: #eee5db;
+}
+
+.event-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(36, 24, 21, 0.12);
+    box-shadow: 0 16px 40px rgba(36, 24, 21, 0.08);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 48px rgba(36, 24, 21, 0.13);
+}
+
+.event-card .event-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.4rem 1.4rem 0.9rem;
+}
+
+.event-card .event-copy h3 {
+    margin: 0 0 0.7rem;
+    font-size: clamp(2rem, 1.9vw, 2.7rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    color: #241815;
+    transform: translateY(0);
+}
+
+.event-card:nth-child(2) .event-copy h3 {
+    transform: translateY(2px);
+}
+
+.event-card .event-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.15rem;
+    column-gap: 0.45rem;
+    line-height: 1.45;
+    margin-bottom: 0.7rem;
+    font-size: 0.98rem;
+}
+
+.registration-form input:not([type='checkbox']),
+.registration-form select,
+.registration-form textarea,
+.contact-form input,
+.contact-form textarea {
+    border: 1px solid #d8cec4 !important;
+    border-radius: 0.75rem;
+    background-color: #fffdfa;
+    box-shadow: none !important;
+}
+
+.registration-form input:not([type='checkbox']):focus,
+.registration-form select:focus,
+.registration-form textarea:focus,
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #d65b48 !important;
+    outline: 2px solid rgba(214, 91, 72, 0.2);
+    outline-offset: 1px;
+}
+
+.registration-form input[type='checkbox'] {
+    border: 1px solid #d8cec4 !important;
+}
+
+.event-card ul {
+    margin-bottom: 0;
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+    .event-card .event-copy {
+        min-height: 100%;
+    }
+}
+

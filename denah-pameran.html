@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Denah Fashion &amp; F&amp;B Expo 2026</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 32px 16px;
+            background: #f7f4f2;
+            color: #25201d;
+            font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+        }
+        main { width: min(100%, 980px); margin: 0 auto; }
+        header { margin-bottom: 20px; }
+        h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.25rem); }
+        p { margin: 8px 0 0; color: #6f6660; }
+        .map {
+            overflow: hidden;
+            border: 1px solid #e2dad4;
+            border-radius: 16px;
+            background: white;
+            padding: 16px;
+        }
+        img { display: block; width: min(100%, 454px); height: auto; margin: 0 auto; }
+        .legend { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 16px; color: #6f6660; font-size: .9rem; }
+        .legend span { display: inline-flex; align-items: center; gap: 7px; }
+        .swatch { width: 14px; height: 14px; border-radius: 4px; }
+        .fb { background: #fde4c8; border: 1px solid #f08a24; }
+        .fashion { background: #e7defd; border: 1px solid #8b5cf6; }
+        .marker { background: #7d6459; }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <h1>Denah Fashion &amp; F&amp;B Expo 2026</h1>
+        <p>30 booth exhibitor: zona F&amp;B di sisi kiri dan Fashion di sisi kanan.</p>
+    </header>
+    <section class="map" aria-label="Denah booth">
+        <img src="public/images/floorplan-fashion-fnb-expo-2026.svg" alt="Denah 30 booth Fashion &amp; F&amp;B Expo">
+        <div class="legend">
+            <span><i class="swatch fb"></i>F&amp;B, booth 1–15</span>
+            <span><i class="swatch fashion"></i>Fashion, booth 16–30</span>
+            <span><i class="swatch marker"></i>Penanda area</span>
+        </div>
+    </section>
+</main>
+</body>
+</html>

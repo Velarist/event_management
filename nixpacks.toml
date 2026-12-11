@@ -1,0 +1,37 @@
+[phases.setup]
+nixPkgs = [
+  "php82",
+  # Extensions yang perlu diinstall terpisah (bukan built-in PHP core)
+  "php82Extensions.pdo",
+  "php82Extensions.pdo_mysql",
+  "php82Extensions.mbstring",
+  "php82Extensions.openssl",
+  "php82Extensions.xml",
+  "php82Extensions.bcmath",
+  "php82Extensions.curl",
+  "php82Extensions.fileinfo",
+  "php82Extensions.gd",
+  "php82Extensions.zip",
+  "php82Extensions.intl",
+  "php82Extensions.exif",
+  # json, ctype, tokenizer sudah built-in ke PHP 8.x — tidak perlu diinstall
+  "php82Packages.composer",
+  "nodejs_20",
+  "nodePackages.npm",
+]
+
+[phases.install]
+cmds = [
+  # Buat .env kosong SEBELUM composer install.
+  # Laravel selalu mencari file .env saat bootstrap — bahkan di build phase.
+  # File boleh kosong karena env vars sudah diinjeksi Railway sebagai OS env.
+  "touch /app/.env",
+  # --no-scripts: skip post-autoload-dump hooks (package:discover, filament:upgrade)
+  # Hooks ini butuh .env terisi — akan dijalankan di railway-start.sh saat start.
+  "composer install --no-dev --optimize-autoloader --no-interaction --no-scripts",
+  "npm ci",
+  "npm run build",
+]
+
+[start]
+cmd = "bash /app/railway-start.sh"
