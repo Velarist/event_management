@@ -2,6 +2,13 @@
 
 namespace App\Models;
 
+use App\Mail\BoothQrMail;
+use BaconQrCode\Common\ErrorCorrectionLevel;
+use BaconQrCode\Encoder\Encoder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -63,6 +70,16 @@ class Registration extends Model
 
     protected static function booted(): void
     {
+        // Booth dipilih/berubah, atau pembayaran dikonfirmasi admin: kirim QR.
+        static::updated(function (self $registration): void {
+            $boothChanged = $registration->wasChanged(['booth_number', 'booth_numbers']);
+            $justConfirmed = $registration->wasChanged('status') && $registration->status === 'confirmed';
+
+            if ($registration->registration_type === 'exhibitor' && $registration->boothList() && ($boothChanged || $justConfirmed)) {
+                DB::afterCommit(fn () => $registration->sendBoothQr());
+            }
+        });
+
         static::creating(function (Registration $registration) {
             if (empty($registration->registration_code)) {
                 $registration->registration_code = static::generateCode($registration);
@@ -161,6 +178,72 @@ class Registration extends Model
         ])->save();
 
         return $code;
+    }
+
+    /** Nomor booth yang dipilih, apa pun kolom yang terisi. */
+    public function boothList(): array
+    {
+        return $this->booth_numbers ?: array_values(array_filter([$this->booth_number]));
+    }
+
+    /** Link publik bertanda tangan ke halaman QR, untuk dipasang di email. */
+    public function qrUrl(): string
+    {
+        return url(URL::signedRoute('qr.show', ['registration' => $this->id], absolute: false));
+    }
+
+    /** QR check-in sebagai PNG (digambar dengan GD, tanpa Imagick). */
+    public function qrPng(int $scale = 8): string
+    {
+        $matrix = Encoder::encode($this->qr_code ?: $this->registration_code, ErrorCorrectionLevel::M())->getMatrix();
+        $margin = 4;
+        $size = ($matrix->getWidth() + 2 * $margin) * $scale;
+        $image = imagecreatetruecolor($size, $size);
+        imagefill($image, 0, 0, imagecolorallocate($image, 255, 255, 255));
+        $black = imagecolorallocate($image, 0, 0, 0);
+
+        for ($y = 0; $y < $matrix->getHeight(); $y++) {
+            for ($x = 0; $x < $matrix->getWidth(); $x++) {
+                if ($matrix->get($x, $y) === 1) {
+                    $left = ($x + $margin) * $scale;
+                    $top = ($y + $margin) * $scale;
+                    imagefilledrectangle($image, $left, $top, $left + $scale - 1, $top + $scale - 1, $black);
+                }
+            }
+        }
+
+        ob_start();
+        imagepng($image);
+
+        return ob_get_clean();
+    }
+
+    /** Kirim QR booth; kegagalan email tidak boleh menggagalkan booking. */
+    public function sendBoothQr(): void
+    {
+        try {
+            Mail::to($this->email)->send(new BoothQrMail($this));
+        } catch (\Throwable $exception) {
+            Log::error('Unable to send booth QR email.', ['registration_id' => $this->id, 'exception' => $exception]);
+        }
+    }
+
+    public function canBookBooth(): bool
+    {
+        return $this->event?->slug === 'expo'
+            && $this->registration_type === 'exhibitor'
+            && $this->isEmailVerified()
+            && ! in_array($this->status, ['confirmed', 'cancelled'], true);
+    }
+
+    /** Data exhibitor yang dibutuhkan kartu booking di denah. */
+    public function boothBookingData(): array
+    {
+        return [
+            'name' => $this->name,
+            'registration_code' => $this->registration_code,
+            'booth_numbers' => $this->booth_numbers ?: array_values(array_filter([$this->booth_number])),
+        ];
     }
 
     public function isEmailVerified(): bool

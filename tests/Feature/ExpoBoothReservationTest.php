@@ -230,6 +230,6 @@ class ExpoBoothReservationTest extends TestCase
         ])->post(route('expo.booking.reserve', ['boothNumber' => 12]));
 
         $response->assertStatus(409);
-        $response->assertJson(['message' => 'Booth sudah dipesan peserta lain.']);
+        $response->assertJson(['message' => 'Booth sudah dipesan exhibitor lain.']);
     }
 }

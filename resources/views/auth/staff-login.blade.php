@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Login Staff | Check-in Peserta')
+@section('title', 'Login Staff | Check-in Exhibitor')
 
 @section('content')
 <div class="max-w-md mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
         <h1 class="text-2xl font-bold text-gray-900 text-center">Login Staff Check-in</h1>
-        <p class="text-gray-500 text-sm text-center mt-2 mb-8">Gunakan akun staff untuk melakukan scan QR peserta.</p>
+        <p class="text-gray-500 text-sm text-center mt-2 mb-8">Gunakan akun staff untuk melakukan scan QR exhibitor.</p>
 
         @if ($errors->any())
             <div class="mb-5 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">

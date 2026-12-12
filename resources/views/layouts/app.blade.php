@@ -108,7 +108,7 @@
                         <a href="{{ route('home') }}#register" class="bg-highlight hover:bg-highlight/80 text-white font-bold py-2 px-4 rounded-md transition">{{ __('site.nav.register') ?? 'Register' }}</a>
                     @endif
 
-                    {{-- ===================== Participant Login / Menu Peserta ===================== --}}
+                    {{-- ===================== Participant Login / Menu Exhibitor ===================== --}}
                     @if(session('participant_registration_id'))
                         <a href="{{ route('participant.dashboard') }}" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 font-bold py-2 px-4 rounded-md transition">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 6.75h6m-8.25 3h10.5m-12 3h13.5m-13.5 3h8.25M5.25 3.75h13.5A2.25 2.25 0 0121 6v12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18V6a2.25 2.25 0 012.25-2.25z" /></svg>
@@ -163,7 +163,7 @@
                     <a href="{{ route('home') }}#register" class="block px-3 py-2 rounded-md bg-highlight font-bold mt-2">{{ __('site.nav.register') ?? 'Register' }}</a>
                 @endif
 
-                {{-- ===================== Participant Login / Menu Peserta (mobile) ===================== --}}
+                {{-- ===================== Participant Login / Menu Exhibitor (mobile) ===================== --}}
                 @if(session('participant_registration_id'))
                     <a href="{{ route('participant.dashboard') }}" class="block px-3 py-2 rounded-md bg-white/10 font-bold mt-2"><span data-i18n="nav.participantMenu">{{ __('site.nav.participant_menu') }}</span></a>
                 @else

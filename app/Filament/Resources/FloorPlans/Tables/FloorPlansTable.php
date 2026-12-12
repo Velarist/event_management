@@ -30,7 +30,7 @@ class FloorPlansTable
             ->emptyStateDescription('Registrasi exhibitor yang sudah memilih booth akan muncul di sini untuk proses approval.')
             ->columns([
                 TextColumn::make('company_name')
-                    ->label('Company / Brand')
+                    ->label('Brand Name')
                     ->limit(24)
                     ->searchable(['company_name', 'name'])
                     ->sortable(),

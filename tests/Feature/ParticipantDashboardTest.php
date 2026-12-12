@@ -73,7 +73,7 @@ class ParticipantDashboardTest extends TestCase
             'title_en' => 'Registration and Welcome Coffee',
             'title_id' => 'Registrasi dan Welcome Coffee',
             'description_en' => 'Participant registration.',
-            'description_id' => 'Registrasi peserta.',
+            'description_id' => 'Registrasi exhibitor.',
             'session_date' => '2027-03-04',
             'start_time' => '07:30',
             'end_time' => '08:30',
@@ -122,10 +122,10 @@ class ParticipantDashboardTest extends TestCase
         ])
             ->get(route('participant.dashboard'))
             ->assertSee('Festival Agenda')
-            ->assertSee('Participant Menu')
+            ->assertSee('Exhibitor Menu')
             ->assertSee('Registration and Welcome Coffee')
             ->assertSee('Chefs & Culinary')
-            ->assertSee('Participant');
+            ->assertSee('Exhibitor Dashboard');
 
         $this->withSession(['participant_registration_id' => $registration->id])
             ->get(route('lang.switch', ['locale' => 'en', 'redirect' => route('participant.dashboard'), 'lang' => 'en']))

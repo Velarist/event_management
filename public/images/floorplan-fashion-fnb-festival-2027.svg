@@ -1,90 +1,330 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 900" role="img" aria-labelledby="title description">
-  <title id="title">Fashion &amp; F&amp;B Festival 2027 floor plan</title>
-  <desc id="description">Thirty booths, F&amp;B booths 1 to 15 on the left and Fashion booths 16 to 30 on the right.</desc>
-  <style>
-    text{font-family:Arial,sans-serif;text-anchor:middle}
-    .background{fill:#fff}
-    .hall-line{stroke:#8b5cf6;stroke-width:3}
-    .center-line{stroke:#9c8e86;stroke-opacity:.4;stroke-dasharray:4 6}
-    .section{font-size:12px;font-weight:700;text-anchor:start}
-    .fb-title{fill:#b85b08}
-    .fashion-title{fill:#7041d5}
-    .stage rect{fill:#8fd36a;stroke:#fff;stroke-width:2}
-    .stage text{fill:#17350a;font-size:13px;font-weight:700;letter-spacing:2px}
-    .marker rect{fill:#7d6459;stroke:#fff;stroke-width:2}
-    .marker text{fill:#fff;font-size:13px;font-weight:700}
-    .fb rect{fill:#fde4c8;stroke:#f08a24;stroke-width:2}
-    .fashion rect{fill:#e7defd;stroke:#8b5cf6;stroke-width:2}
-    .booth text{fill:#25201d;font-size:13px;font-weight:700}
-    .gate-red{fill:#a40f0f}
-    .gate-bar{fill:#ee1c1c}
-    .gate-light{fill:#f4e9df}
-    .gate-post{fill:#f2cfa0;stroke:#e5791c;stroke-width:3}
-    .gate-base{fill:#201818}
-    .gate-mark{fill:#d6453a}
-    .entrance{fill:#6f6660;font-size:10px;font-weight:700}
-  </style>
-  <rect class="background" width="454" height="900" rx="14"/>
-  <text x="12" y="184" text-anchor="start" fill="#25201d" font-size="16" font-weight="700">FASHION &amp; F&amp;B FESTIVAL · JAKARTA 2027</text>
-  <line class="hall-line" x1="0" y1="5" x2="389" y2="5"/>
-  <g class="stage">
-    <rect x="2" y="4" width="173" height="154" rx="4"/>
-    <text transform="translate(103 81) rotate(-90)">PODIUM</text>
-    <rect x="389" y="0" width="65" height="165" rx="4"/>
-    <text transform="translate(414 82) rotate(90)">TRIBUN</text>
-  </g>
-  <text class="section fb-title" x="40" y="210">F&amp;B</text>
-  <text class="section fashion-title" x="315" y="210">FASHION</text>
-  <line class="center-line" x1="235" y1="200" x2="235" y2="720"/>
-  <g class="marker"><rect x="40" y="223" width="58" height="52"/><text x="69" y="253">P1</text></g>
-  <g class="marker"><rect x="40" y="438" width="58" height="30"/><text x="69" y="457">P2</text></g>
-  <g class="marker"><rect x="40" y="685" width="58" height="52"/><text x="69" y="714">P3</text></g>
-  <g class="marker"><rect x="315" y="227" width="58" height="55"/><text x="344" y="259">P4</text></g>
-  <g class="marker"><rect x="315" y="402" width="58" height="38"/><text x="344" y="425">P5</text></g>
-  <g class="marker"><rect x="315" y="627" width="58" height="48"/><text x="344" y="655">P6</text></g>
-
-  <g class="booth fb"><rect x="40" y="285" width="58" height="50"/><text x="69" y="314">1</text></g>
-  <g class="booth fb"><rect x="40" y="335" width="58" height="48"/><text x="69" y="363">2</text></g>
-  <g class="booth fb"><rect x="40" y="383" width="58" height="52"/><text x="69" y="413">3</text></g>
-  <g class="booth fb"><rect x="40" y="468" width="58" height="50"/><text x="69" y="497">4</text></g>
-  <g class="booth fb"><rect x="40" y="518" width="58" height="49"/><text x="69" y="547">5</text></g>
-  <g class="booth fb"><rect x="40" y="596" width="58" height="44"/><text x="69" y="622">6</text></g>
-  <g class="booth fb"><rect x="40" y="640" width="58" height="45"/><text x="69" y="667">7</text></g>
-  <g class="booth fb"><rect x="98" y="223" width="58" height="58"/><text x="127" y="257">8</text></g>
-  <g class="booth fb"><rect x="98" y="281" width="58" height="49"/><text x="127" y="310">9</text></g>
-  <g class="booth fb"><rect x="98" y="330" width="58" height="53"/><text x="127" y="361">10</text></g>
-  <g class="booth fb"><rect x="98" y="383" width="58" height="52"/><text x="127" y="413">11</text></g>
-  <g class="booth fb"><rect x="98" y="468" width="58" height="50"/><text x="127" y="497">12</text></g>
-  <g class="booth fb"><rect x="98" y="518" width="58" height="49"/><text x="127" y="547">13</text></g>
-  <g class="booth fb"><rect x="98" y="596" width="58" height="50"/><text x="127" y="625">14</text></g>
-  <g class="booth fb"><rect x="98" y="646" width="58" height="52"/><text x="127" y="676">15</text></g>
-
-  <g class="booth fashion"><rect x="315" y="282" width="58" height="58"/><text x="344" y="316">16</text></g>
-  <g class="booth fashion"><rect x="315" y="340" width="58" height="62"/><text x="344" y="376">17</text></g>
-  <g class="booth fashion"><rect x="315" y="440" width="58" height="57"/><text x="344" y="473">18</text></g>
-  <g class="booth fashion"><rect x="315" y="497" width="58" height="58"/><text x="344" y="531">19</text></g>
-  <g class="booth fashion"><rect x="315" y="555" width="58" height="52"/><text x="344" y="585">20</text></g>
-  <g class="booth fashion"><rect x="315" y="675" width="58" height="65"/><text x="344" y="713">21</text></g>
-  <g class="booth fashion"><rect x="373" y="227" width="57" height="53"/><text x="401.5" y="258">22</text></g>
-  <g class="booth fashion"><rect x="373" y="280" width="57" height="55"/><text x="401.5" y="312">23</text></g>
-  <g class="booth fashion"><rect x="373" y="335" width="57" height="55"/><text x="401.5" y="367">24</text></g>
-  <g class="booth fashion"><rect x="373" y="390" width="57" height="45"/><text x="401.5" y="416">25</text></g>
-  <g class="booth fashion"><rect x="373" y="442" width="57" height="55"/><text x="401.5" y="474">26</text></g>
-  <g class="booth fashion"><rect x="373" y="497" width="57" height="56"/><text x="401.5" y="530">27</text></g>
-  <g class="booth fashion"><rect x="373" y="553" width="57" height="54"/><text x="401.5" y="585">28</text></g>
-  <g class="booth fashion"><rect x="373" y="625" width="57" height="55"/><text x="401.5" y="657">29</text></g>
-  <g class="booth fashion"><rect x="373" y="680" width="57" height="60"/><text x="401.5" y="715">30</text></g>
-
-  <g>
-    <rect class="gate-red" x="167" y="729" width="127" height="22" rx="10"/>
-    <rect class="gate-bar" x="137" y="745" width="187" height="12"/>
-    <rect class="gate-light" x="137" y="757" width="187" height="10"/>
-    <rect class="gate-post" x="143" y="765" width="20" height="70"/>
-    <rect class="gate-post" x="297" y="765" width="20" height="70"/>
-    <rect class="gate-base" x="129" y="838" width="40" height="38"/>
-    <rect class="gate-base" x="283" y="838" width="40" height="38"/>
-    <rect class="gate-mark" x="135" y="844" width="28" height="26"/>
-    <rect class="gate-mark" x="289" y="844" width="28" height="26"/>
-    <text class="entrance" x="230" y="895">ENTRANCE</text>
-  </g>
+<svg  xmlns="http://www.w3.org/2000/svg"  class="booth-map" viewBox="0 0 454 901" role="img" aria-label="Denah 30 booth Fashion &amp; F&amp;B">
+    <style>
+        .booth-map text { font-family: Arial, Helvetica, sans-serif; font-size: 20px; font-weight: 400; fill: #000; stroke: none; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+        .booth-map .map-green { fill: #7ed957; }
+        .booth-map .map-pink { fill: #ff66c4; }
+        .booth-map .map-brown { fill: #7f665a; }
+        .booth-map .booth { cursor: pointer; outline: none; }
+        .booth-map .booth-base { stroke: #fff; stroke-opacity: .55; stroke-width: 1; transition: filter .15s; }
+        .booth-map .booth-state { fill: transparent; }
+        .booth-map .booth-ring { fill: none; stroke: transparent; stroke-width: 4; }
+        .booth-map .booth:hover .booth-base { filter: brightness(.9); }
+        .booth-map .booth.own .booth-ring { stroke: #1d4ed8; }
+        .booth-map .booth.selected .booth-ring,
+        .booth-map .booth:hover .booth-ring,
+        .booth-map .booth:focus-visible .booth-ring { stroke: #111; }
+        .booth-map .booth.pending .booth-state { fill: url(#boothPending); }
+        .booth-map .booth.booked .booth-state { fill: #25201d; fill-opacity: .78; }
+        .booth-map .booth.booked text { fill: #fff; }
+        .booth-map .booth.selected text { font-weight: 700; }
+        .booth-map .booth.dim { opacity: .2; }
+    </style>
+    <defs>
+        <pattern id="boothPending" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="4" height="10" fill="#25201d" fill-opacity=".35"></rect>
+        </pattern>
+    </defs>
+    <rect width="454" height="901" fill="#fff"></rect>
+    <rect x="0" y="7" width="389" height="5" fill="#8c52ff"></rect>
+    <rect class="map-green" x="2" y="4" width="174" height="155"></rect>
+    <text transform="translate(101 90) rotate(-90)">PODIUM</text>
+    <rect class="map-green" x="389" y="0" width="65" height="167"></rect>
+    <text transform="translate(414 69) rotate(90)">TRIBUN</text>
+            <g aria-hidden="true">
+            <rect class="map-brown" x="40" y="223" width="58" height="52"></rect>
+            <text x="69" y="249">P</text>
+        </g>
+            <g aria-hidden="true">
+            <rect class="map-brown" x="42" y="436" width="58" height="33"></rect>
+            <text x="71" y="452.5">P</text>
+        </g>
+            <g aria-hidden="true">
+            <rect class="map-brown" x="42" y="686" width="58" height="51"></rect>
+            <text x="71" y="711.5">P</text>
+        </g>
+            <g aria-hidden="true">
+            <rect class="map-brown" x="314" y="227" width="58" height="61"></rect>
+            <text x="343" y="257.5">P</text>
+        </g>
+            <g aria-hidden="true">
+            <rect class="map-brown" x="314" y="402" width="58" height="40"></rect>
+            <text x="343" y="422">P</text>
+        </g>
+            <g aria-hidden="true">
+            <rect class="map-brown" x="314" y="626" width="58" height="49"></rect>
+            <text x="343" y="650.5">P</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="40" y="283" width="58" height="50"></rect>
+            <rect class="booth-state" x="40" y="283" width="58" height="50"></rect>
+            <rect class="booth-ring" x="42" y="285" width="54" height="46"></rect>
+            <text x="70" y="314">1</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="40" y="333" width="58" height="50"></rect>
+            <rect class="booth-state" x="40" y="333" width="58" height="50"></rect>
+            <rect class="booth-ring" x="42" y="335" width="54" height="46"></rect>
+            <text x="68" y="358">2</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="40" y="383" width="58" height="53"></rect>
+            <rect class="booth-state" x="40" y="383" width="58" height="53"></rect>
+            <rect class="booth-ring" x="42" y="385" width="54" height="49"></rect>
+            <text x="70" y="413">3</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-green" x="42" y="469" width="58" height="47"></rect>
+            <rect class="booth-state" x="42" y="469" width="58" height="47"></rect>
+            <rect class="booth-ring" x="44" y="471" width="54" height="43"></rect>
+            <text x="70" y="493">4</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-green" x="42" y="516" width="58" height="52"></rect>
+            <rect class="booth-state" x="42" y="516" width="58" height="52"></rect>
+            <rect class="booth-ring" x="44" y="518" width="54" height="48"></rect>
+            <text x="70" y="536">5</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-green" x="42" y="596" width="58" height="46"></rect>
+            <rect class="booth-state" x="42" y="596" width="58" height="46"></rect>
+            <rect class="booth-ring" x="44" y="598" width="54" height="42"></rect>
+            <text x="70" y="623">6</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-green" x="42" y="642" width="58" height="44"></rect>
+            <rect class="booth-state" x="42" y="642" width="58" height="44"></rect>
+            <rect class="booth-ring" x="44" y="644" width="54" height="40"></rect>
+            <text x="70" y="661">7</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="98" y="222" width="58" height="60"></rect>
+            <rect class="booth-state" x="98" y="222" width="58" height="60"></rect>
+            <rect class="booth-ring" x="100" y="224" width="54" height="56"></rect>
+            <text x="124" y="252">8</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="98" y="282" width="58" height="47"></rect>
+            <rect class="booth-state" x="98" y="282" width="58" height="47"></rect>
+            <rect class="booth-ring" x="100" y="284" width="54" height="43"></rect>
+            <text x="128" y="300">9</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="98" y="329" width="58" height="53"></rect>
+            <rect class="booth-state" x="98" y="329" width="58" height="53"></rect>
+            <rect class="booth-ring" x="100" y="331" width="54" height="49"></rect>
+            <text x="125" y="350">10</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="98" y="382" width="58" height="54"></rect>
+            <rect class="booth-state" x="98" y="382" width="58" height="54"></rect>
+            <rect class="booth-ring" x="100" y="384" width="54" height="50"></rect>
+            <text x="128" y="413">11</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="100" y="469" width="56" height="47"></rect>
+            <rect class="booth-state" x="100" y="469" width="56" height="47"></rect>
+            <rect class="booth-ring" x="102" y="471" width="52" height="43"></rect>
+            <text x="125" y="490">12</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="100" y="516" width="56" height="52"></rect>
+            <rect class="booth-state" x="100" y="516" width="56" height="52"></rect>
+            <rect class="booth-ring" x="102" y="518" width="52" height="48"></rect>
+            <text x="127" y="543">13</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="100" y="596" width="56" height="50"></rect>
+            <rect class="booth-state" x="100" y="596" width="56" height="50"></rect>
+            <rect class="booth-ring" x="102" y="598" width="52" height="46"></rect>
+            <text x="127" y="625">14</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="100" y="646" width="58" height="52"></rect>
+            <rect class="booth-state" x="100" y="646" width="58" height="52"></rect>
+            <rect class="booth-ring" x="102" y="648" width="54" height="48"></rect>
+            <text x="127" y="679">15</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-green" x="314" y="288" width="58" height="53"></rect>
+            <rect class="booth-state" x="314" y="288" width="58" height="53"></rect>
+            <rect class="booth-ring" x="316" y="290" width="54" height="49"></rect>
+            <text x="343" y="311">16</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-green" x="314" y="341" width="58" height="61"></rect>
+            <rect class="booth-state" x="314" y="341" width="58" height="61"></rect>
+            <rect class="booth-ring" x="316" y="343" width="54" height="57"></rect>
+            <text x="344" y="373">17</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-green" x="314" y="442" width="58" height="56"></rect>
+            <rect class="booth-state" x="314" y="442" width="58" height="56"></rect>
+            <rect class="booth-ring" x="316" y="444" width="54" height="52"></rect>
+            <text x="343" y="475">18</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-green" x="314" y="498" width="58" height="57"></rect>
+            <rect class="booth-state" x="314" y="498" width="58" height="57"></rect>
+            <rect class="booth-ring" x="316" y="500" width="54" height="53"></rect>
+            <text x="345" y="528">19</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-green" x="314" y="555" width="58" height="53"></rect>
+            <rect class="booth-state" x="314" y="555" width="58" height="53"></rect>
+            <rect class="booth-ring" x="316" y="557" width="54" height="49"></rect>
+            <text x="346" y="582">20</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-green" x="314" y="675" width="58" height="66"></rect>
+            <rect class="booth-state" x="314" y="675" width="58" height="66"></rect>
+            <rect class="booth-ring" x="316" y="677" width="54" height="62"></rect>
+            <text x="345" y="713">21</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="372" y="227" width="59" height="53"></rect>
+            <rect class="booth-state" x="372" y="227" width="59" height="53"></rect>
+            <rect class="booth-ring" x="374" y="229" width="55" height="49"></rect>
+            <text x="401" y="257">22</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="372" y="280" width="59" height="55"></rect>
+            <rect class="booth-state" x="372" y="280" width="59" height="55"></rect>
+            <rect class="booth-ring" x="374" y="282" width="55" height="51"></rect>
+            <text x="403" y="311">23</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="372" y="335" width="59" height="53"></rect>
+            <rect class="booth-state" x="372" y="335" width="59" height="53"></rect>
+            <rect class="booth-ring" x="374" y="337" width="55" height="49"></rect>
+            <text x="406" y="365">24</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="372" y="388" width="59" height="47"></rect>
+            <rect class="booth-state" x="372" y="388" width="59" height="47"></rect>
+            <rect class="booth-ring" x="374" y="390" width="55" height="43"></rect>
+            <text x="408" y="418">25</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="372" y="442" width="59" height="54"></rect>
+            <rect class="booth-state" x="372" y="442" width="59" height="54"></rect>
+            <rect class="booth-ring" x="374" y="444" width="55" height="50"></rect>
+            <text x="401" y="472">26</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="372" y="496" width="59" height="62"></rect>
+            <rect class="booth-state" x="372" y="496" width="59" height="62"></rect>
+            <rect class="booth-ring" x="374" y="498" width="55" height="58"></rect>
+            <text x="404" y="526">27</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="372" y="558" width="59" height="50"></rect>
+            <rect class="booth-state" x="372" y="558" width="59" height="50"></rect>
+            <rect class="booth-ring" x="374" y="560" width="55" height="46"></rect>
+            <text x="401" y="591">28</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="373" y="625" width="58" height="55"></rect>
+            <rect class="booth-state" x="373" y="625" width="58" height="55"></rect>
+            <rect class="booth-ring" x="375" y="627" width="54" height="51"></rect>
+            <text x="399" y="657">29</text>
+        </g>
+                    <g
+            class="booth available"
+                    >
+                        <rect class="booth-base map-pink" x="373" y="680" width="58" height="61"></rect>
+            <rect class="booth-state" x="373" y="680" width="58" height="61"></rect>
+            <rect class="booth-ring" x="375" y="682" width="54" height="57"></rect>
+            <text x="399" y="715">30</text>
+        </g>
+    <g aria-hidden="true">
+        <rect x="168" y="729" width="125" height="24" rx="8" fill="#a50000"></rect>
+        <rect x="137" y="746" width="187" height="11" fill="#ff1f1f"></rect>
+        <rect x="134" y="757" width="192" height="10" fill="#e8e8e8"></rect>
+                    <g transform="translate(0 0)">
+                <rect x="134" y="760" width="32" height="5" fill="#f4c430"></rect>
+                <rect x="137" y="765" width="26" height="4" fill="#111"></rect>
+                <rect x="141" y="768" width="18" height="70" fill="#f47b20"></rect>
+                <rect x="145" y="772" width="10" height="63" rx="5" fill="#eee"></rect>
+                <rect x="132" y="838" width="36" height="40" fill="#000"></rect>
+                <rect x="136" y="843" width="28" height="29" rx="4" fill="#fff"></rect>
+                <path d="M138 848H162M138 855H162M138 862H162M138 869H162" stroke="#e8332c" stroke-width="5" stroke-dasharray="7 1.5" fill="none"></path>
+            </g>
+                    <g transform="translate(161 0)">
+                <rect x="134" y="760" width="32" height="5" fill="#f4c430"></rect>
+                <rect x="137" y="765" width="26" height="4" fill="#111"></rect>
+                <rect x="141" y="768" width="18" height="70" fill="#f47b20"></rect>
+                <rect x="145" y="772" width="10" height="63" rx="5" fill="#eee"></rect>
+                <rect x="132" y="838" width="36" height="40" fill="#000"></rect>
+                <rect x="136" y="843" width="28" height="29" rx="4" fill="#fff"></rect>
+                <path d="M138 848H162M138 855H162M138 862H162M138 869H162" stroke="#e8332c" stroke-width="5" stroke-dasharray="7 1.5" fill="none"></path>
+            </g>
+                            <rect x="120" y="853" width="12" height="25" fill="#000"></rect>
+                    <rect x="329" y="853" width="12" height="25" fill="#000"></rect>
+                            <rect x="122" y="798" width="3" height="55" fill="#2e8b3d"></rect>
+            <rect x="121.5" y="798" width="4" height="6" rx="2" fill="#e8d44d"></rect>
+                    <rect x="127" y="782" width="3" height="71" fill="#2e8b3d"></rect>
+            <rect x="126.5" y="782" width="4" height="6" rx="2" fill="#e8d44d"></rect>
+                    <rect x="331" y="782" width="3" height="71" fill="#2e8b3d"></rect>
+            <rect x="330.5" y="782" width="4" height="6" rx="2" fill="#e8d44d"></rect>
+                    <rect x="336" y="798" width="3" height="55" fill="#2e8b3d"></rect>
+            <rect x="335.5" y="798" width="4" height="6" rx="2" fill="#e8d44d"></rect>
+            </g>
 </svg>

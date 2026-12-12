@@ -61,7 +61,7 @@ class CheckinController extends Controller
 
         return response()->json([
             'status' => 'ready',
-            'message' => 'Peserta ditemukan. Periksa profil sebelum mengonfirmasi check-in.',
+            'message' => 'Exhibitor ditemukan. Periksa profil sebelum mengonfirmasi check-in.',
             'data' => $this->participantData($registration),
         ]);
     }

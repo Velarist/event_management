@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16" x-data="{ regType: '{{ old('registration_type', 'visitor') }}' }">
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16" x-data="{ regType: '{{ old('registration_type', 'exhibitor') }}' }">
     <div class="text-center mb-10">
         <h1 class="text-3xl font-bold text-gray-900 mb-2">Register for Expo</h1>
         <p class="text-primary font-medium">{{ $event->name }}</p>

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\CongressRegistrationConfirmation;
 use App\Mail\ExpoRegistrationConfirmation;
 use App\Mail\EmailVerificationCodeMail;
 use App\Models\Registration;
@@ -62,15 +61,17 @@ class VerifyEmailController extends Controller
 
         $registration->markEmailVerified();
 
-        // Now that the email is confirmed, send the full confirmation
-        // (with e-ticket / QR code) for the relevant event.
-        $confirmationMail = $registration->registration_type === 'exhibitor'
-            ? new ExpoRegistrationConfirmation($registration)
-            : new CongressRegistrationConfirmation($registration);
-
-        Mail::mailer('resend')
-            ->to($registration->email)
-            ->send($confirmationMail);
+        // Now that the email is confirmed, send the full confirmation.
+        if ($registration->registration_type === 'exhibitor') {
+            try {
+                Mail::to($registration->email)->send(new ExpoRegistrationConfirmation($registration));
+            } catch (\Throwable $exception) {
+                Log::error('Unable to send registration confirmation email.', [
+                    'registration_id' => $registration->id,
+                    'exception' => $exception,
+                ]);
+            }
+        }
 
         // Log the participant in and drop them straight on their dashboard.
         $request->session()->forget('pending_verification_registration_id');
@@ -102,8 +103,7 @@ class VerifyEmailController extends Controller
         $registration->generateEmailVerificationCode();
 
         try {
-            Mail::mailer('resend')
-                ->to($registration->email)
+            Mail::to($registration->email)
                 ->send(new EmailVerificationCodeMail($registration));
         } catch (\Throwable $exception) {
             Log::error('Unable to resend registration verification email.', [

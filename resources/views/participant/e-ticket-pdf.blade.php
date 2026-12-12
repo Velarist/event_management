@@ -27,7 +27,7 @@
         </div>
         <div class="content">
             <div class="details">
-                <div class="label">Nama Peserta</div>
+                <div class="label">Nama Exhibitor</div>
                 <div class="value">{{ $registration->name }}</div>
                 <div class="label">Kode Registrasi</div>
                 <div class="value">{{ $registration->registration_code }}</div>
@@ -43,7 +43,8 @@
             <div class="qr"><img src="data:image/svg+xml;base64,{{ $qrCode }}" alt="QR code e-ticket"><div style="font-size: 10px; margin-top: 8px;">Scan saat check-in</div></div>
             <div style="clear: both"></div>
             <div class="divider"></div>
-            <div style="font-size: 11px; color: #4b5563;">E-ticket ini merupakan bukti registrasi peserta. Simpan dan tunjukkan QR code saat kedatangan.</div>
+            @if($registration->boothList())<div style="font-size: 16px; font-weight: bold; margin-bottom: 8px;">Booth {{ implode(', ', $registration->boothList()) }}</div>@endif
+            <div style="font-size: 11px; color: #4b5563;">E-ticket ini merupakan bukti registrasi exhibitor. Simpan dan tunjukkan QR code saat kedatangan.</div>
         </div>
         <div class="footer">{{ $event->location_address ?: $event->location }} · Fashion &amp; F&amp;B Festival</div>
     </div>

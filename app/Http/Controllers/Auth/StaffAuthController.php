@@ -10,7 +10,7 @@ class StaffAuthController extends Controller
 {
     public function showLogin()
     {
-        if (Auth::check() && Auth::user()->hasRole('staff')) {
+        if (Auth::check() && Auth::user()->hasAnyRole(['admin', 'staff'])) {
             return redirect()->route('staff.checkin');
         }
 
@@ -30,7 +30,7 @@ class StaffAuthController extends Controller
                 ->onlyInput('email');
         }
 
-        if (! $request->user()->hasRole('staff')) {
+        if (! $request->user()->hasAnyRole(['admin', 'staff'])) {
             Auth::logout();
 
             return back()->withErrors([

@@ -33,7 +33,7 @@ class RegistrationsExport implements FromQuery, WithHeadings, WithMapping
             'Name',
             'Email',
             'Phone',
-            'Institution/Company',
+            'Institution/Brand Name',
             'Category',
             'Position',
             'City',

@@ -87,7 +87,7 @@
         <section>
             <h2 class="text-xl font-semibold text-gray-800 mb-3">8. Retensi Data</h2>
             <p>
-                Data peserta disimpan selama Acara berlangsung dan hingga 1 (satu) tahun setelahnya untuk keperluan
+                Data exhibitor disimpan selama Acara berlangsung dan hingga 1 (satu) tahun setelahnya untuk keperluan
                 pelaporan. Setelah periode tersebut, data akan dianonimkan atau dihapus.
             </p>
         </section>

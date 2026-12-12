@@ -1,5 +1,5 @@
 @component('mail::message')
-# Reset Password Peserta
+# Reset Password Exhibitor
 
 Halo {{ $registration->name }},
 

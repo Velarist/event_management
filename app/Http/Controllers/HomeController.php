@@ -21,6 +21,18 @@ class HomeController extends Controller
         $registration = session('participant_registration_id')
             ? Registration::with('event')->find(session('participant_registration_id'))
             : null;
+        $bookedBooths = $this->bookedBooths($expoEvent);
+
+        return view('preview-booking', [
+            'bookedBooths' => $bookedBooths,
+            'canBook' => ! $readonly && (bool) $registration?->canBookBooth(),
+            'readonly' => $readonly,
+            'bookingRegistrationData' => $registration?->boothBookingData(),
+        ]);
+    }
+
+    private function bookedBooths(Event $expoEvent): array
+    {
         $bookedBooths = [];
         Registration::where('event_id', $expoEvent->id)
             ->whereNot('status', 'cancelled')
@@ -38,23 +50,7 @@ class HomeController extends Controller
                 }
             });
 
-        $bookingRegistrationData = $registration ? [
-            'name' => $registration->name,
-            'registration_code' => $registration->registration_code,
-            'booth_numbers' => $registration->booth_numbers ?: array_values(array_filter([$registration->booth_number])),
-        ] : null;
-
-        return view('preview-booking', [
-            'bookedBooths' => $bookedBooths,
-            'canBook' => ! $readonly
-                && $registration?->event?->slug === 'expo'
-                && $registration->registration_type === 'exhibitor'
-                && $registration->isEmailVerified()
-                && $registration->status !== 'confirmed'
-                && $registration->status !== 'cancelled',
-            'readonly' => $readonly,
-            'bookingRegistrationData' => $bookingRegistrationData,
-        ]);
+        return $bookedBooths;
     }
 
     public function index()
@@ -97,8 +93,11 @@ class HomeController extends Controller
             ->take(3)
             ->get();
 
+        $bookedBooths = $this->bookedBooths($expoEvent);
+
         return view('home', compact(
             'expoEvent',
+            'bookedBooths',
             'bookedBoothNumbers',
             'sessions',
             'speakers',

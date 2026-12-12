@@ -20,7 +20,7 @@
         </section>
 
         <section>
-            <h2 class="text-xl font-semibold text-gray-800 mb-3">2. Pendaftaran &amp; Data Peserta</h2>
+            <h2 class="text-xl font-semibold text-gray-800 mb-3">2. Pendaftaran &amp; Data Exhibitor</h2>
             <p>
                 Anda wajib memberikan informasi yang akurat, lengkap, dan terkini saat mendaftar. Data yang Anda
                 berikan akan digunakan untuk keperluan administrasi acara, pengiriman tiket, dan komunikasi resmi
@@ -38,10 +38,10 @@
         </section>
 
         <section>
-            <h2 class="text-xl font-semibold text-gray-800 mb-3">4. Kode Etik Peserta</h2>
+            <h2 class="text-xl font-semibold text-gray-800 mb-3">4. Kode Etik Exhibitor</h2>
             <p>
-                Semua peserta diharapkan menjaga sikap profesional dan saling menghormati selama Acara berlangsung.
-                Penyelenggara berhak mengeluarkan peserta yang melanggar kode etik tanpa pengembalian biaya.
+                Semua exhibitor diharapkan menjaga sikap profesional dan saling menghormati selama Acara berlangsung.
+                Penyelenggara berhak mengeluarkan exhibitor yang melanggar kode etik tanpa pengembalian biaya.
             </p>
         </section>
 
@@ -49,7 +49,7 @@
             <h2 class="text-xl font-semibold text-gray-800 mb-3">5. Hak Kekayaan Intelektual</h2>
             <p>
                 Seluruh materi presentasi, makalah, dan konten yang ditampilkan selama Acara merupakan milik masing-masing
-                pembicara/peserta. Perekaman atau reproduksi tanpa izin tertulis dilarang.
+                pembicara/exhibitor. Perekaman atau reproduksi tanpa izin tertulis dilarang.
             </p>
         </section>
 
@@ -57,7 +57,7 @@
             <h2 class="text-xl font-semibold text-gray-800 mb-3">6. Batasan Tanggung Jawab</h2>
             <p>
                 Penyelenggara tidak bertanggung jawab atas kehilangan barang, cedera pribadi, atau kerugian lain yang
-                dialami peserta selama Acara, kecuali yang disebabkan oleh kelalaian penyelenggara secara langsung.
+                dialami exhibitor selama Acara, kecuali yang disebabkan oleh kelalaian penyelenggara secara langsung.
             </p>
         </section>
 

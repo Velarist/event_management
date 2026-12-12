@@ -25,7 +25,7 @@ class EnsureParticipantLoggedIn
 
             return redirect()
                 ->route('participant.login')
-                ->with('login_notice', 'Silakan login terlebih dahulu untuk mengakses menu peserta.');
+                ->with('login_notice', 'Silakan login terlebih dahulu untuk mengakses menu exhibitor.');
         }
 
         // Make the registration available to controllers/views down the chain.

@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Login Peserta | Fashion & F&B Festival 2027')
+@section('title', 'Login Exhibitor | Fashion & F&B Festival 2027')
 
 @section('content')
 <section class="bg-gray-50 min-h-[70vh] flex items-center">
     <div class="max-w-md mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
 
         <div class="text-center mb-8">
-            <h2 class="text-3xl font-bold text-primary mb-2">Login Peserta</h2>
+            <h2 class="text-3xl font-bold text-primary mb-2">Login Exhibitor</h2>
             <p class="text-gray-600">Masuk ke dashboard menggunakan email dan kode registrasi Anda.</p>
         </div>
 
