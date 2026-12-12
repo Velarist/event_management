@@ -53,16 +53,6 @@ Route::get('/jurnal/{slug}', [JournalController::class, 'show'])->name('journal.
 Route::get('/floorplan', [FloorPlanController::class, 'index'])->name('floorplan.index');
 Route::redirect('/contact', '/#contact', 301);
 
-// Visitor registration for the Fashion & F&B Festival.
-Route::post('/register/visitor', [RegistrationController::class, 'storeCongress'])
-    ->name('register.visitor.store')
-    ->middleware('throttle:forms');
-
-// Keep the former endpoint available for existing links.
-Route::post('/register/congress', [RegistrationController::class, 'storeCongress'])
-    ->name('register.congress.store')
-    ->middleware('throttle:forms');
-
 // Expo registration — submit dari section #register di home
 Route::post('/register/expo', [RegistrationController::class, 'storeExpo'])
     ->name('register.expo.store')
@@ -82,10 +72,17 @@ Route::post('/contact', [ContactController::class, 'store'])
 |--------------------------------------------------------------------------
 | Email Verification (setelah registrasi congress / expo)
 |--------------------------------------------------------------------------
-| Peserta menerima kode 6 digit via email setelah mendaftar. Mereka
+| Exhibitor menerima kode 6 digit via email setelah mendaftar. Mereka
 | memasukkan kode itu di /verify-email. Setelah berhasil, mereka otomatis
 | login (session) dan diarahkan ke /dashboard.
 */
+// Halaman QR yang dibuka dari link di email (tanpa login, link bertanda tangan).
+Route::get('/qr/{registration}', function (\App\Models\Registration $registration) {
+    abort_if($registration->status === 'cancelled', 404);
+
+    return response()->view('qr', ['registration' => $registration])->header('Cache-Control', 'private, no-store');
+})->middleware('signed:relative')->name('qr.show');
+
 Route::get('/verify-email', [VerifyEmailController::class, 'show'])
     ->name('verify-email.show');
 
@@ -101,8 +98,8 @@ Route::post('/verify-email/resend', [VerifyEmailController::class, 'resend'])
 |--------------------------------------------------------------------------
 | Participant Auth & Dashboard
 |--------------------------------------------------------------------------
-| Peserta login dengan email + registration_code (dikirim via email
-| setelah daftar). Setelah login mereka masuk ke dashboard peserta yang
+| Exhibitor login dengan email + registration_code (dikirim via email
+| setelah daftar). Setelah login mereka masuk ke dashboard exhibitor yang
 | berisi menu-menu relevan event +  code e-ticket untuk check-in.
 */
 Route::get('/login', [ParticipantAuthController::class, 'showLogin'])
@@ -169,7 +166,7 @@ Route::middleware('participant.auth')->group(function () {
 | Staff Check-in (scan  di lokasi acara)
 |--------------------------------------------------------------------------
 | Menggunakan guard 'auth' bawaan Filament/Spatie Permission untuk staff
-| panitia (bukan peserta). Sesuaikan middleware role jika nama role Anda
+| panitia (bukan exhibitor). Sesuaikan middleware role jika nama role Anda
 | berbeda dari 'admin' / 'staff'.
 */
 Route::middleware('staff.auth')->group(function () {

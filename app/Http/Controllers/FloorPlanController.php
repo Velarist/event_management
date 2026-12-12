@@ -12,12 +12,12 @@ class FloorPlanController extends Controller
         $expoEvent = Event::where('slug', 'expo')->published()->firstOrFail();
 
         $registrations = Registration::where('event_id', $expoEvent->id)
-            ->whereIn('status', ['confirmed', 'verified'])
+            ->whereNot('status', 'cancelled')
             ->where(function ($query) {
                 $query->whereNotNull('booth_number')
                     ->orWhereNotNull('booth_numbers');
             })
-            ->get(['booth_number', 'booth_numbers', 'name', 'company_name']);
+            ->get(['booth_number', 'booth_numbers', 'name', 'company_name', 'status']);
 
         $bookedBooths = [];
 
@@ -43,18 +43,24 @@ class FloorPlanController extends Controller
             $numbers = array_values(array_unique(array_filter(array_map('intval', $numbers))));
             $ownerName = trim((string) ($registration->name ?: ($registration->company_name ?? '')));
 
-            if ($ownerName === '') {
-                continue;
-            }
+            // Belum lunas: tandai sedang diproses, tanpa menampilkan nama.
+            $booked = in_array($registration->status, ['confirmed', 'verified'], true) && $ownerName !== '';
 
             foreach ($numbers as $number) {
-                $bookedBooths[(string) $number] = [
-                    'name' => $ownerName,
-                    'label' => 'Sudah dipesan a.n. ' . $ownerName,
-                ];
+                $bookedBooths[(string) $number] = $booked
+                    ? ['status' => 'booked', 'name' => $ownerName, 'label' => 'Sudah dipesan a.n. ' . $ownerName]
+                    : ['status' => 'pending', 'name' => '', 'label' => 'Sedang diproses'];
             }
         }
 
-        return view('pages.floorplan', compact('bookedBooths'));
+        $participant = session('participant_registration_id')
+            ? Registration::with('event')->find(session('participant_registration_id'))
+            : null;
+
+        return view('pages.floorplan', [
+            'bookedBooths' => $bookedBooths,
+            'canBook' => (bool) $participant?->canBookBooth(),
+            'bookingRegistrationData' => $participant?->boothBookingData(),
+        ]);
     }
 }

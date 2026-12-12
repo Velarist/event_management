@@ -17,7 +17,7 @@ class ExpoRegistrationResource extends Resource
 {
     protected static ?string $model = Registration::class;
 
-    protected static ?string $navigationLabel = 'Registrasi Peserta Pameran';
+    protected static ?string $navigationLabel = 'Registrasi Exhibitor';
 
     protected static string|UnitEnum|null $navigationGroup = 'Registrations';
 

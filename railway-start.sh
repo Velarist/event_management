@@ -61,15 +61,11 @@ fi
 # -----------------------------------------------------------------------
 # Validasi MAIL config SEBELUM menulis .env (supaya tidak masuk ke heredoc)
 # -----------------------------------------------------------------------
-RESEND_API_KEY="${RESEND_API_KEY:-}"
-echo "    MAIL_MAILER  = ${MAIL_MAILER:-resend}"
-echo "    RESEND_API_KEY = ${RESEND_API_KEY:+(set, hidden)}"
+echo "    MAIL_MAILER  = ${MAIL_MAILER:-smtp}"
 echo "    MAIL_FROM_ADDRESS = ${MAIL_FROM_ADDRESS:-indokongres@gmail.com}"
 echo "    MAIL_FROM_NAME = ${MAIL_FROM_NAME:-Fashion & F&B Festival 2026}"
 
-# SMTP validation intentionally removed for the Resend migration.
-# For temporary testing, you may use onboarding@resend.dev.
-# For production, verify your own domain in the Resend dashboard before sending from a custom address.
+# Email dikirim lewat SMTP: isi MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD di Variables.
 
 # -----------------------------------------------------------------------
 # Tulis .env dengan credentials yang sudah terdeteksi
@@ -121,8 +117,7 @@ QUEUE_CONNECTION="${QUEUE_CONNECTION:-database}"
 FILESYSTEM_DISK="${FILESYSTEM_DISK:-public}"
 BROADCAST_CONNECTION="${BROADCAST_CONNECTION:-log}"
 
-RESEND_API_KEY="${RESEND_API_KEY:-}"
-MAIL_MAILER="${MAIL_MAILER:-resend}"
+MAIL_MAILER="${MAIL_MAILER:-smtp}"
 MAIL_SCHEME="${MAIL_SCHEME:-}"
 MAIL_HOST="${MAIL_HOST:-}"
 MAIL_PORT="${MAIL_PORT:-}"

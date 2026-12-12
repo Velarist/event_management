@@ -13,7 +13,7 @@ return [
         'contact' => 'Contact',
         'register' => 'Register',
         'logout' => 'Logout',
-        'participant_menu' => 'Participant Menu',
+        'participant_menu' => 'Exhibitor Menu',
     ],
     'hero' => [
         'title' => "Fashion & F&B Festival\nJakarta 2027",
@@ -169,7 +169,7 @@ return [
     ],
     'register' => [
         'title' => 'Be part of the festival',
-        'description' => 'Register as a visitor or exhibitor for one festival featuring two exhibitions.',
+        'description' => 'Register as an exhibitor for one festival featuring two exhibitions.',
     ],
     'footer' => [
         'organizer' => 'Fashion & F&B Festival Team',
@@ -195,7 +195,7 @@ return [
         ],
         'position' => 'Position',
         'city' => 'City',
-        'company_name' => 'Company Name',
+        'company_name' => 'Brand Name',
         'registration_type' => 'Registration Type',
         'registration_types' => [
             'visitor' => 'Visitor',
@@ -223,8 +223,8 @@ return [
         'error' => 'There was an error with your submission. Please try again.',
     ],
     'participant' => [
-        'title' => 'Participant Dashboard | Fashion & F&B Festival 2027',
-        'dashboard_label' => 'Participant Dashboard',
+        'title' => 'Exhibitor Dashboard | Fashion & F&B Festival 2027',
+        'dashboard_label' => 'Exhibitor Dashboard',
         'greeting' => 'Hello, :name',
         'registration_code' => 'Registration Code',
         'email' => 'Email',
@@ -267,11 +267,11 @@ return [
         'category' => 'Category',
         'position' => 'Position',
         'city' => 'City of Origin',
-        'company_name' => 'Company Name',
+        'company_name' => 'Brand Name',
         'registration_type' => 'Registration Type',
         'booth_interest_qty' => 'Booth Quantity Interest',
         'notes' => 'Notes',
         'booth_title' => 'Choose Your Booth',
-        'booth_description' => 'Click an available booth on the floor plan to book it. Booths already selected by other participants cannot be selected.',
+        'booth_description' => 'Click an available booth on the floor plan to book it. Booths already selected by other exhibitors cannot be selected.',
     ],
 ];

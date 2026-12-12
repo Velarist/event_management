@@ -5,10 +5,6 @@
 @section('content')
 <style>
     .expo-floorplan {
-        --fb: #f08a24;
-        --fb-soft: #fde4c8;
-        --fashion: #8b5cf6;
-        --fashion-soft: #e7defd;
         --ink: #25201d;
         --muted: #6f6660;
         --line: #e2dad4;
@@ -38,10 +34,8 @@
         color: var(--muted);
         font-size: .85rem;
     }
-    .floorplan-card.fb { grid-area: fb; border-top: 5px solid var(--fb); }
-    .floorplan-card.fashion { grid-area: fashion; border-top: 5px solid var(--fashion); }
-    .floorplan-card.fb h2, .floorplan-card.fb .booth-number { color: #b85b08; }
-    .floorplan-card.fashion h2, .floorplan-card.fashion .booth-number { color: #7041d5; }
+    .floorplan-card.fb { grid-area: fb; }
+    .floorplan-card.fashion { grid-area: fashion; }
     .floorplan-list {
         list-style: none;
         margin: 0;
@@ -56,11 +50,19 @@
         font-size: .8rem;
     }
     .floorplan-list li:first-child { border-top: 0; }
+    .floorplan-list li { cursor: pointer; border-radius: 6px; }
+    .floorplan-list li:hover { background: #f7f4f2; }
     .floorplan-list .booth-number {
+        flex: none;
         min-width: 2rem;
+        border-radius: 4px;
+        padding: 2px 4px;
+        text-align: center;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
     }
+    .booth-number.green, .floorplan-legend i.green { background: #7ed957; }
+    .booth-number.pink, .floorplan-legend i.pink { background: #ff66c4; }
     .floorplan-list small {
         display: block;
         color: var(--muted);
@@ -75,47 +77,9 @@
         padding: 10px;
     }
     .floorplan-map-column { grid-area: map; min-width: 0; }
-    .booth-map { display: block; width: 100%; height: auto; overflow: visible; }
-    .booth-map text { font-family: "DM Sans", sans-serif; text-anchor: middle; }
-    .map-outline { stroke: #8c5cf0; stroke-width: 3; }
-    .map-center-line { stroke: #9c8e86; stroke-opacity: .45; stroke-dasharray: 4 6; }
-    .map-stage rect { fill: #8fd36a; stroke: #fff; stroke-width: 2; }
-    .map-stage text { fill: #17350a; font-size: 13px; font-weight: 700; letter-spacing: .12em; }
-    .map-section-label { font-size: 12px; font-weight: 700; text-anchor: start !important; }
-    .map-fb-label { fill: #b85b08; }
-    .map-fashion-label { fill: #7041d5; }
-    .booth-marker rect { fill: #7d6459; stroke: #fff; stroke-width: 2; }
-    .booth-marker text { fill: #fff; font-size: 13px; font-weight: 700; }
-    .booth { cursor: pointer; outline: none; }
-    .booth rect { stroke: #fff; stroke-width: 2; transition: filter .15s, stroke-width .15s; }
-    .booth:hover rect, .booth:focus-visible rect { filter: brightness(.94); stroke: #25201d; stroke-width: 4; }
-    .booth text { fill: #25201d; font-size: 13px; font-weight: 700; pointer-events: none; }
-    .booth-fb rect { fill: var(--fb-soft); stroke: var(--fb); }
-    .booth-fashion rect { fill: var(--fashion-soft); stroke: var(--fashion); }
-    .booth.booked.booth-fb rect { fill: var(--fb); }
-    .booth.booked.booth-fashion rect { fill: var(--fashion); }
-    .booth.booked.booth-fashion text { fill: #fff; }
-    .map-gate rect:first-child { fill: #a40f0f; }
-    .map-gate .gate-red { fill: #ee1c1c; }
-    .map-gate .gate-light { fill: #f4e9df; }
-    .map-gate .gate-post { fill: #f2cfa0; stroke: #e5791c; stroke-width: 3; }
-    .map-gate .gate-base { fill: #201818; }
-    .map-gate .gate-mark { fill: #d6453a; }
-    .map-gate text { fill: var(--muted); font-size: 10px; font-weight: 700; }
     .floorplan-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 12px 4px 2px; color: var(--muted); font-size: .8rem; }
     .floorplan-legend span { display: inline-flex; align-items: center; gap: 6px; }
     .floorplan-legend i { width: 13px; height: 13px; border-radius: 3px; }
-    .booth-info { min-height: 104px; margin-top: 12px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid #8b5cf6; border-radius: 10px; background: #fff; }
-    .booth-info .eyebrow { margin: 0 0 3px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .booth-info h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
-    .booth-info p { margin: 4px 0 0; color: var(--muted); font-size: .88rem; }
-    @media (max-width: 1100px) {
-        .booth text { font-size: 17px; }
-        .booth-marker text { font-size: 15px; }
-        .map-section-label { font-size: 14px; }
-        .map-stage text { font-size: 14px; }
-        .map-gate text { font-size: 12px; }
-    }
     @media (max-width: 980px) {
         .floorplan-grid {
             grid-template-columns: minmax(0, 1fr);
@@ -149,8 +113,8 @@
             <ul class="floorplan-list">
                 @foreach(range(1, 15) as $boothId)
                     @php($booth = $bookedBooths[(string) $boothId] ?? null)
-                    <li>
-                        <span class="booth-number">#{{ $boothId }}</span>
+                    <li data-booth-open="{{ $boothId }}" tabindex="0" role="button">
+                        <span class="booth-number {{ in_array($boothId, config('event.booth_green'), true) ? 'green' : 'pink' }}">{{ $boothId }}</span>
                         <span>
                             Booth {{ $boothId }}
                             <small>{{ $booth['label'] ?? 'Tersedia' }}</small>
@@ -165,17 +129,11 @@
                 @include('partials.booth-map', ['bookedBooths' => $bookedBooths])
             </div>
             <div class="floorplan-legend" aria-label="Keterangan denah">
-                <span><i style="background:#fde4c8;border:1px solid #f08a24"></i>F&amp;B tersedia</span>
-                <span><i style="background:#f08a24"></i>F&amp;B dipesan</span>
-                <span><i style="background:#e7defd;border:1px solid #8b5cf6"></i>Fashion tersedia</span>
-                <span><i style="background:#8b5cf6"></i>Fashion dipesan</span>
-                <span><i style="background:#7d6459"></i>Penanda P1–P6</span>
+                <span><i class="pink"></i><i class="green"></i>Tersedia</span>
+                <span><i style="background:repeating-linear-gradient(45deg,#ff66c4 0 3px,#8a3b6b 3px 5px)"></i>Diproses</span>
+                <span><i style="background:#4a3f3a"></i>Dipesan</span>
+                <span><i style="background:#7f665a"></i>P (penanda)</span>
             </div>
-            <section class="booth-info" id="boothInfo" aria-live="polite" aria-atomic="true">
-                <p class="eyebrow" id="boothInfoEyebrow">Informasi booth</p>
-                <h2 id="boothInfoTitle">Arahkan kursor ke booth</h2>
-                <p id="boothInfoDescription">Pilih atau fokuskan booth untuk melihat zona dan status pemesanannya.</p>
-            </section>
         </div>
 
         <aside class="floorplan-card fashion" aria-labelledby="floorplan-fashion">
@@ -184,8 +142,8 @@
             <ul class="floorplan-list">
                 @foreach(range(16, 30) as $boothId)
                     @php($booth = $bookedBooths[(string) $boothId] ?? null)
-                    <li>
-                        <span class="booth-number">#{{ $boothId }}</span>
+                    <li data-booth-open="{{ $boothId }}" tabindex="0" role="button">
+                        <span class="booth-number {{ in_array($boothId, config('event.booth_green'), true) ? 'green' : 'pink' }}">{{ $boothId }}</span>
                         <span>
                             Booth {{ $boothId }}
                             <small>{{ $booth['label'] ?? 'Tersedia' }}</small>
@@ -196,29 +154,16 @@
         </aside>
     </div>
 </section>
+@include('partials.booth-card')
 <script>
 (() => {
-    const infoEyebrow = document.getElementById('boothInfoEyebrow');
-    const infoTitle = document.getElementById('boothInfoTitle');
-    const infoDescription = document.getElementById('boothInfoDescription');
-    const booths = document.querySelectorAll('.booth-map .booth');
-
-    function showBoothInfo(booth) {
-        const category = booth.dataset.category === 'fb' ? 'F&B' : 'Fashion';
-        const status = booth.dataset.status;
-        infoEyebrow.textContent = category + ' · ' + (status === 'available' ? 'Tersedia' : status === 'pending' ? 'Sedang diproses' : 'Sudah dipesan');
-        infoTitle.textContent = 'Booth ' + booth.dataset.id;
-        infoDescription.textContent = booth.dataset.owner
-            ? 'Dipesan atas nama ' + booth.dataset.owner + '.'
-            : status === 'available' ? 'Booth ini belum dipesan.' : 'Pemesanan booth sedang diproses.';
-        document.getElementById('boothInfo').style.borderLeftColor = category === 'F&B' ? '#f08a24' : '#8b5cf6';
-    }
-
-    booths.forEach((booth) => {
-        booth.addEventListener('mouseenter', () => showBoothInfo(booth));
-        booth.addEventListener('focus', () => showBoothInfo(booth));
-        booth.addEventListener('click', () => showBoothInfo(booth));
-    });
+    const rows = document.querySelectorAll('[data-booth-open]');
+    rows.forEach((row) => row.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') window.BoothCard.open(row.dataset.boothOpen);
+    }));
+    document.addEventListener('booth:change', () => rows.forEach((row) => {
+        if (window.BoothCard.status(row.dataset.boothOpen) === 'own') row.querySelector('small').textContent = 'Pilihan Anda';
+    }));
 })();
 </script>
 @endsection

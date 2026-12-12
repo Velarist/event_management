@@ -70,7 +70,7 @@ class RegistrationsTable
                     ]),
                 SelectFilter::make('registration_type')
                     ->options([
-                        'participant' => 'Participant',
+                        'participant' => 'Exhibitor (data lama)',
                         'visitor' => 'Visitor',
                         'exhibitor' => 'Exhibitor',
                         'sponsor' => 'Sponsor',

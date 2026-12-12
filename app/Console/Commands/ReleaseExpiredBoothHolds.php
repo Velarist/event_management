@@ -18,7 +18,7 @@ class ReleaseExpiredBoothHolds extends Command
      *
      * @var string
      */
-    protected $description = 'Bebaskan booth yang masa hold-nya sudah habis agar kembali tersedia untuk peserta lain.';
+    protected $description = 'Bebaskan booth yang masa hold-nya sudah habis agar kembali tersedia untuk exhibitor lain.';
 
     /**
      * Execute the console command.

@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Login Peserta | Fashion & F&B Festival 2027')
+@section('title', 'Login Exhibitor | Fashion & F&B Festival 2027')
 
 @section('content')
 <div class="max-w-md mx-auto px-4 sm:px-6 lg:px-8 py-24">
     <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
-        <h1 class="text-2xl font-bold text-gray-900 mb-2 text-center">Login Peserta</h1>
+        <h1 class="text-2xl font-bold text-gray-900 mb-2 text-center">Login Exhibitor</h1>
         <p class="text-gray-500 text-sm text-center mb-8">
             Gunakan email dan password yang Anda buat saat mendaftar.
         </p>

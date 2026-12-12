@@ -21,7 +21,7 @@ class ParticipantPasswordResetMail extends Mailable implements ShouldQueue
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Reset Password Peserta Fashion & F&B Festival 2027');
+        return new Envelope(subject: 'Reset Password Exhibitor Fashion & F&B Festival 2027');
     }
 
     public function content(): Content

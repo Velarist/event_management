@@ -37,7 +37,7 @@ class StoreExpoRegistrationRequest extends FormRequest
     public function messages(): array {
         return [
             'email.regex' => 'Email harus menggunakan Gmail, Yahoo, Outlook, Hotmail, iCloud, Live, atau email institusi (.ac.id / .go.id).',
-            'email.unique' => 'Email ini sudah terverifikasi. Silakan gunakan email lain atau masuk ke dashboard peserta.',
+            'email.unique' => 'Email ini sudah terverifikasi. Silakan gunakan email lain atau masuk ke dashboard exhibitor.',
         ];
     }
 }

@@ -39,7 +39,7 @@
         <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 h-fit">
             <h3 class="text-2xl font-bold mb-4 text-gray-900">Ready to join?</h3>
             <p class="text-gray-600 mb-8">Join the community shaping the future of fashion and F&amp;B.</p>
-            <a href="{{ route('home') }}#register" class="block w-full text-center bg-highlight hover:bg-orange-500 text-white font-bold py-4 px-6 rounded-lg transition text-lg shadow-md">{{ __('site.hero.register_congress') }}</a>
+            <a href="{{ route('home') }}#register" class="block w-full text-center bg-highlight hover:bg-orange-500 text-white font-bold py-4 px-6 rounded-lg transition text-lg shadow-md">{{ __('site.hero.register_expo') }}</a>
         </div>
     </div>
 

@@ -4,7 +4,6 @@ namespace App\Filament\Resources\Registrations;
 
 use App\Filament\Resources\Registrations\Pages\CreateRegistration;
 use App\Filament\Resources\Registrations\Pages\EditRegistration;
-use App\Filament\Resources\Registrations\Pages\ListCongressRegistrations;
 use App\Filament\Resources\Registrations\Pages\ListExpoRegistrations;
 use App\Filament\Resources\Registrations\Pages\ListRegistrations;
 use App\Filament\Resources\Registrations\Schemas\RegistrationForm;

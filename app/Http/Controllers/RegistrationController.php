@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use App\Mail\EmailVerificationCodeMail;
 use App\Mail\AdminRegistrationNotification;
-use App\Http\Requests\StoreCongressRegistrationRequest;
 use App\Http\Requests\StoreExpoRegistrationRequest;
 use Illuminate\Http\Request;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
@@ -25,7 +24,7 @@ class RegistrationController extends Controller
         abort_unless(
             $registration?->event?->slug === 'expo' && $registration->registration_type === 'exhibitor',
             403,
-            'Hanya peserta pameran yang dapat memilih booth.',
+            'Hanya exhibitor yang dapat memilih booth.',
         );
 
         $reserved = DB::transaction(function () use ($registration, $boothNumber) {
@@ -69,7 +68,7 @@ class RegistrationController extends Controller
         });
 
         if (! $reserved) {
-            return response()->json(['message' => 'Booth sudah dipesan peserta lain.'], 409);
+            return response()->json(['message' => 'Booth sudah dipesan exhibitor lain.'], 409);
         }
 
         return response()->json(['status' => 'ok', 'booth_number' => $boothNumber]);
@@ -83,29 +82,6 @@ class RegistrationController extends Controller
         return response(QrCode::format('svg')->size(300)->margin(1)->generate($payload))
             ->header('Content-Type', 'image/svg+xml')
             ->header('Cache-Control', 'private, max-age=3600');
-    }
-
-    public function storeCongress(StoreCongressRegistrationRequest $request)
-    {
-        // Honeypot: pretend success, don't actually save anything.
-        if (!empty($request->input('_hp'))) {
-            return redirect(route('home') . '#register');
-        }
-
-        $validated = $request->validated();
-
-        $event = Event::where('slug', 'expo')->firstOrFail();
-
-        $registration = new Registration($validated);
-        $registration->event_id = $event->id;
-        $registration->registration_type = 'participant';
-        $registration->registration_code = strtoupper(Str::random(8));
-        $registration->qr_code = $registration->registration_code;
-        $registration->status = 'pending';
-        $registration->locale_used = app()->getLocale();
-        $registration->save();
-
-        return $this->sendVerificationCodeAndRedirect($request, $registration);
     }
 
     public function storeExpo(StoreExpoRegistrationRequest $request)
@@ -135,7 +111,7 @@ class RegistrationController extends Controller
     }
 
     /**
-     * Shared step for both registration flows: generate a one-time code,
+     * Shared registration step: generate a one-time code,
      * email it to the registrant, notify the admin, and send the user
      * to the "verify your email" screen.
      */
@@ -146,8 +122,7 @@ class RegistrationController extends Controller
         $mailFailed = false;
 
         try {
-            Mail::mailer('resend')
-                ->to($registration->email)
+            Mail::to($registration->email)
                 ->send(new EmailVerificationCodeMail($registration));
         } catch (\Throwable $exception) {
             $mailFailed = true;
@@ -159,8 +134,7 @@ class RegistrationController extends Controller
         }
 
         try {
-            Mail::mailer('resend')
-                ->to(config('mail.admin_email'))
+            Mail::to(config('mail.admin_email'))
                 ->send(new AdminRegistrationNotification($registration));
         } catch (\Throwable $exception) {
             Log::error('Unable to send admin registration notification.', [

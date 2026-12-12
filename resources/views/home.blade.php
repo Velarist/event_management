@@ -20,7 +20,6 @@
         <p class="mt-4 max-w-xl text-sm leading-relaxed text-white/60" data-i18n="hero.organizer">{{ __('site.hero.organizer') }}</p>
 
         <div class="mt-8 mb-10 flex flex-col gap-3 sm:flex-row">
-            <a href="#register" class="rounded-full bg-accent px-7 py-3 font-bold text-white shadow-md transition hover:bg-accent/85" data-i18n="hero.registerCongress">{{ __('site.hero.register_congress') }}</a>
             <a href="#register" class="rounded-full border border-white/50 px-7 py-3 font-bold text-white transition hover:bg-white hover:text-primary" data-i18n="hero.registerExpo">{{ __('site.hero.register_expo') }}</a>
         </div>
         <div x-data="countdown()" x-init="init()" class="flex gap-3 text-center">
@@ -201,7 +200,7 @@
                 <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200">
                     <h3 class="text-2xl font-bold mb-4 text-gray-900" data-i18n="expo.visit">{{ __('site.expo.visit') }}</h3>
                     <p class="text-gray-600 mb-6" data-i18n="expo.registerNow">{{ __('site.expo.register_now') }}</p>
-                    <a href="#register" onclick="document.getElementById('regTypeExpo').click()" class="block w-full text-center bg-primary hover:bg-primary/85 text-white font-bold py-4 px-6 rounded-lg transition text-lg shadow-md" data-i18n="hero.registerExpo">{{ __('site.hero.register_expo') }}</a>
+                    <a href="#register" class="block w-full text-center bg-primary hover:bg-primary/85 text-white font-bold py-4 px-6 rounded-lg transition text-lg shadow-md" data-i18n="hero.registerExpo">{{ __('site.hero.register_expo') }}</a>
                 </div>
 
                 <div class="bg-primary/5 p-8 rounded-2xl border border-primary/20">
@@ -219,26 +218,68 @@
             </div>
         </div>
 
-        {{-- Floor Plan: full-width box, di luar grid 3 kolom di atas --}}
+        {{-- Floor Plan: denah langsung (tanpa iframe); detail & booking lewat kartu booth --}}
+        @php
+            $id = app()->getLocale() === 'id';
+            $takenBooths = array_map('intval', array_keys($bookedBooths));
+            $availableBooths = 30 - count(array_intersect($takenBooths, range(1, 30)));
+        @endphp
         <div class="mt-16">
-            <h3 class="text-2xl font-bold mb-3 text-gray-900" data-i18n="expo.floor_plan">{{ __('site.expo.floor_plan') }}</h3>
-            <div class="mb-4 flex flex-wrap gap-3 text-sm">
-                <div class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 shadow-sm">
-                    <span class="h-3.5 w-3.5 rounded-sm border border-gray-400 bg-white"></span>
-                    <span class="text-gray-700">{{ app()->getLocale() === 'id' ? 'Booth tersedia' : 'Available booth' }}</span>
+            <h3 class="text-2xl font-bold mb-6 text-gray-900" data-i18n="expo.floor_plan">{{ __('site.expo.floor_plan') }}</h3>
+            <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
+                <div class="order-2 lg:order-1 flex flex-col gap-5 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <p><span class="text-3xl font-bold text-primary">Rp {{ number_format(config('event.booth_price'), 0, ',', '.') }}</span> <span class="text-gray-600">/ booth</span></p>
+                            <p class="mt-1 text-gray-700"><strong>{{ $availableBooths }}</strong> {{ $id ? 'dari 30 booth masih tersedia' : 'of 30 booths available' }}</p>
+                        </div>
+                        <a href="{{ route('expo.booking') }}" class="rounded-lg bg-primary px-5 py-2.5 font-semibold text-white hover:opacity-90">{{ $id ? 'Buka halaman booking' : 'Open booking page' }}</a>
+                    </div>
+
+                    <div class="grid flex-1 gap-6 sm:grid-cols-2">
+                        @foreach(['F&B' => range(1, 15), 'Fashion' => range(16, 30)] as $category => $numbers)
+                            <div class="flex flex-col">
+                                <div class="mb-2 flex items-baseline justify-between">
+                                    <h4 class="font-bold text-gray-900">{{ $category }} <span class="text-sm font-normal text-gray-500">{{ $numbers[0] }}–{{ end($numbers) }}</span></h4>
+                                    <span class="text-sm text-gray-500">{{ count(array_diff($numbers, $takenBooths)) }} {{ $id ? 'tersedia' : 'left' }}</span>
+                                </div>
+                                <div class="grid flex-1 auto-rows-fr grid-cols-5 gap-2 lg:grid-cols-3">
+                                    @foreach($numbers as $number)
+                                        @php($state = isset($bookedBooths[(string) $number]) ? $bookedBooths[(string) $number]['status'] : 'available')
+                                        <button type="button" data-booth-open="{{ $number }}" aria-label="Booth {{ $number }}"
+                                            class="min-h-11 cursor-pointer rounded-md text-sm font-semibold hover:brightness-90 {{ $state === 'booked' ? 'bg-[#4a3f3a] text-white' : (in_array($number, config('event.booth_green'), true) ? 'bg-[#7ed957] text-gray-900' : 'bg-[#ff66c4] text-gray-900') }}"
+                                            @if($state === 'pending') style="background-image:repeating-linear-gradient(45deg,transparent 0 5px,rgba(37,32,29,.35) 5px 9px)" @endif
+                                        >{{ $number }}</button>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-700">
+                        <li class="flex items-center gap-2"><span class="flex gap-1"><i class="h-3.5 w-3.5 rounded-sm bg-[#ff66c4]"></i><i class="h-3.5 w-3.5 rounded-sm bg-[#7ed957]"></i></span>{{ $id ? 'Tersedia' : 'Available' }}</li>
+                        <li class="flex items-center gap-2"><i class="h-3.5 w-3.5 rounded-sm" style="background:repeating-linear-gradient(45deg,#ff66c4 0 3px,#8a3b6b 3px 5px)"></i>{{ $id ? 'Sedang diproses' : 'On hold' }}</li>
+                        <li class="flex items-center gap-2"><i class="h-3.5 w-3.5 rounded-sm bg-[#4a3f3a]"></i>{{ $id ? 'Sudah dipesan' : 'Booked' }}</li>
+                    </ul>
+
+                    <ol class="grid gap-3 border-t border-gray-200 pt-5 sm:grid-cols-3">
+                        @foreach([
+                            $id ? ['Daftar', 'Daftar sebagai exhibitor lalu verifikasi email.'] : ['Register', 'Sign up as an exhibitor and verify your email.'],
+                            $id ? ['Pilih booth', 'Klik nomor atau denah, maksimal 3 booth.'] : ['Pick a booth', 'Click a number or the map, up to 3 booths.'],
+                            $id ? ['Bayar', 'Lanjutkan pembayaran lewat WhatsApp.'] : ['Pay', 'Complete your payment via WhatsApp.'],
+                        ] as [$stepTitle, $stepText])
+                            <li class="rounded-lg bg-gray-50 p-3">
+                                <p class="font-semibold text-gray-900">{{ $loop->iteration }}. {{ $stepTitle }}</p>
+                                <p class="mt-1 text-sm text-gray-600">{{ $stepText }}</p>
+                            </li>
+                        @endforeach
+                    </ol>
                 </div>
-                <div class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 shadow-sm">
-                    <span class="h-3.5 w-3.5 rounded-sm border border-gray-400 bg-[#dce7dd]"></span>
-                    <span class="text-gray-700">{{ app()->getLocale() === 'id' ? 'Booth sudah dipesan' : 'Booked booth' }}</span>
-                </div>
-                <div class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 shadow-sm">
-                    <span class="text-lg font-bold text-primary">Rp 15.800.000</span>
-                    <span class="text-gray-700">/ booth</span>
+                <div class="order-1 lg:order-2 w-full max-w-[420px] mx-auto self-start rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
+                    @include('partials.booth-map', ['bookedBooths' => $bookedBooths])
                 </div>
             </div>
-            <div class="rounded-xl overflow-hidden border border-gray-200 bg-white shadow-sm">
-                <iframe src="{{ route('expo.booking', ['readonly' => 1]) }}" title="Expo floor plan availability" class="w-full border-0" style="height: max(900px, min(1200px, 150vw));"></iframe>
-            </div>
+            @include('partials.booth-card', ['bookedBooths' => $bookedBooths, 'canBook' => false, 'bookingRegistrationData' => null])
         </div>
 
             {{-- ===== SPONSORS (marquee berjalan otomatis) ===== --}}
@@ -420,38 +461,16 @@
 
 {{-- ============================== REGISTER ============================== --}}
 <section id="register" class="bg-white border-t border-gray-100">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16"
-         x-data="{ regTab: '{{ old('registration_type') ? 'expo' : (session('expo_success') ? 'expo' : 'congress') }}', expoType: 'exhibitor' }">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 
         <div class="text-center mb-10">
             <h2 class="text-4xl font-bold text-primary mb-2" data-i18n="register.title">{{ __('site.register.title') }}</h2>
             <p class="text-gray-600" data-i18n="register.description">{{ __('site.register.description') }}</p>
         </div>
 
-        <!-- Tabs -->
-        <div class="flex rounded-xl overflow-hidden border border-gray-200 mb-8">
-            <button type="button" id="regTypeCongress" @click="regTab = 'congress'"
-                :class="regTab === 'congress' ? 'bg-primary text-white' : 'bg-gray-50 text-gray-600 hover:bg-gray-100'"
-                class="flex-1 py-4 font-bold transition" data-i18n="hero.registerCongress">{{ __('site.hero.register_congress') }}</button>
-            <button type="button" id="regTypeExpo" @click="regTab = 'expo'"
-                :class="regTab === 'expo' ? 'bg-primary text-white' : 'bg-gray-50 text-gray-600 hover:bg-gray-100'"
-                class="flex-1 py-4 font-bold transition" data-i18n="hero.registerExpo">{{ __('site.hero.register_expo') }}</button>
-        </div>
-
-        {{-- ---- Congress success message ---- --}}
-        @if(session('congress_success'))
-            <div class="bg-green-50 border border-green-200 rounded-xl p-6 text-center mb-8" x-show="regTab === 'congress'">
-                <p class="text-lg text-gray-700 mb-2">{{ session('congress_success') }}</p>
-                @if(session('congress_code'))
-                    <p class="text-gray-500 text-sm mb-1">{{ __('site.messages.registration_code') }}</p>
-                    <p class="text-3xl font-bold text-primary tracking-widest">{{ session('congress_code') }}</p>
-                @endif
-            </div>
-        @endif
-
         {{-- ---- Expo success message ---- --}}
         @if(session('expo_success'))
-            <div class="bg-green-50 border border-green-200 rounded-xl p-6 text-center mb-8" x-show="regTab === 'expo'">
+            <div class="bg-green-50 border border-green-200 rounded-xl p-6 text-center mb-8">
                 <p class="text-lg text-gray-700 mb-2">{{ session('expo_success') }}</p>
                 @if(session('expo_code'))
                     <p class="text-gray-500 text-sm mb-1">{{ __('site.messages.registration_code') }}</p>
@@ -460,121 +479,8 @@
             </div>
         @endif
 
-        <!-- Congress form -->
-        <div x-show="regTab === 'congress'" x-cloak style="display: none;" class="bg-white rounded-lg shadow-md p-8 border border-gray-200">
-                    <p class="text-primary font-medium mb-6" data-i18n="congress.name">{{ __('site.congress.name') }}</p>
-            <form action="{{ route('register.visitor.store') }}" method="POST" class="registration-form">
-                @csrf
-                <input type="text" name="_hp" style="display:none;">
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                        <label class="block text-gray-700 font-medium mb-2"><span data-i18n="form.name">{{ __('site.form.name') }}</span> *</label>
-                        <input type="text" name="name" value="{{ old('name') }}" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" required>
-                        @error('name', 'congress') <span class="text-red-500 text-sm mt-1">{{ $message }}</span> @enderror
-                    </div>
-                    <div>
-                        <label class="block text-gray-700 font-medium mb-2"><span data-i18n="form.email">{{ __('site.form.email') }}</span> *</label>
-                        <input type="email" name="email" value="{{ old('email') }}" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" required>
-                        @error('email', 'congress') <span class="text-red-500 text-sm mt-1">{{ $message }}</span> @enderror
-                        <p class="text-xs text-gray-400 mt-1">Gunakan Gmail, Yahoo, Outlook, Hotmail, iCloud, Live, atau email institusi (.ac.id / .go.id).</p>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div x-data="{ show: false }">
-                        <label class="block text-gray-700 font-medium mb-2"><span data-i18n="form.password">Password</span> *</label>
-                        <div class="relative">
-                            <input :type="show ? 'text' : 'password'" name="password" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 pr-10" required minlength="8">
-                            <button type="button" @click="show = !show" class="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-600 focus:outline-none">
-                                <svg x-show="!show" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                <svg x-show="show" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display:none"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.97 9.97 0 012.068-3.368M9.88 9.88a3 3 0 104.24 4.24M3 3l18 18"/></svg>
-                            </button>
-                        </div>
-                        @error('password', 'congress') <span class="text-red-500 text-sm mt-1">{{ $message }}</span> @enderror
-                        <p class="text-xs text-gray-400 mt-1" data-i18n="form.passwordHint">{{ app()->getLocale() === 'id' ? 'Minimal 8 karakter. Dipakai untuk login ke dashboard peserta.' : 'Minimum 8 characters. Used to log in to the participant dashboard.' }}</p>
-                    </div>
-                    <div x-data="{ show: false }">
-                        <label class="block text-gray-700 font-medium mb-2"><span data-i18n="form.passwordConfirmation">{{ app()->getLocale() === 'id' ? 'Konfirmasi Password' : 'Confirm Password' }}</span> *</label>
-                        <div class="relative">
-                            <input :type="show ? 'text' : 'password'" name="password_confirmation" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 pr-10" required minlength="8">
-                            <button type="button" @click="show = !show" class="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-600 focus:outline-none">
-                                <svg x-show="!show" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                <svg x-show="show" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display:none"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.97 9.97 0 012.068-3.368M9.88 9.88a3 3 0 104.24 4.24M3 3l18 18"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                        <label class="block text-gray-700 font-medium mb-2"><span data-i18n="form.phone">{{ __('site.form.phone') }}</span> *</label>
-                        <input type="text" name="phone" value="{{ old('phone') }}" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" required>
-                        @error('phone', 'congress') <span class="text-red-500 text-sm mt-1">{{ $message }}</span> @enderror
-                    </div>
-                    <div>
-                        <label class="block text-gray-700 font-medium mb-2"><span data-i18n="form.city">{{ __('site.form.city') }}</span> *</label>
-                        <input type="text" name="city" value="{{ old('city') }}" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" required>
-                        @error('city', 'congress') <span class="text-red-500 text-sm mt-1">{{ $message }}</span> @enderror
-                    </div>
-                </div>
-
-                <div class="mb-6">
-                    <label class="block text-gray-700 font-medium mb-2"><span data-i18n="form.institution">{{ __('site.form.institution') }}</span> *</label>
-                    <input type="text" name="institution" value="{{ old('institution') }}" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" required>
-                    @error('institution', 'congress') <span class="text-red-500 text-sm mt-1">{{ $message }}</span> @enderror
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                    <div>
-                        <label class="block text-gray-700 font-medium mb-2"><span data-i18n="form.position">{{ __('site.form.position') }}</span> *</label>
-                        <input type="text" name="position" value="{{ old('position') }}" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" required>
-                        @error('position', 'congress') <span class="text-red-500 text-sm mt-1">{{ $message }}</span> @enderror
-                    </div>
-                    <div>
-                        <label class="block text-gray-700 font-medium mb-2"><span data-i18n="form.category">{{ __('site.form.category') }}</span> *</label>
-                        <select name="category" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" required>
-                            <option value="" data-i18n="form.selectCategory">-- {{ __('site.form.select_category') }} --</option>
-                            @foreach(__('site.form.categories') as $key => $label)
-                                <option value="{{ $key }}" data-i18n="form.categories.{{ $key }}" {{ old('category') == $key ? 'selected' : '' }}>{{ $label }}</option>
-                            @endforeach
-                        </select>
-                        @error('category', 'congress') <span class="text-red-500 text-sm mt-1">{{ $message }}</span> @enderror
-                    </div>
-                </div>
-
-                <div class="mb-6">
-                    <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" name="consent" value="1" required class="mt-1 h-4 w-4 text-primary border-gray-300 rounded" {{ old('consent') ? 'checked' : '' }}>
-                        <span class="text-gray-600 text-sm" data-i18n="form.consent">{{ __('site.form.consent') }}</span>
-                    </label>
-                    @error('consent', 'congress') <span class="text-red-500 text-sm mt-1 block">{{ $message }}</span> @enderror
-                </div>
-
-                <div class="mb-6">
-                    <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" name="terms" value="1" required class="mt-1 h-4 w-4 text-primary border-gray-300 rounded" {{ old('terms') ? 'checked' : '' }}>
-                        <span class="text-gray-600 text-sm" data-i18n="form.terms">{{ app()->getLocale() === 'id' ? 'Saya menyetujui Syarat dan Ketentuan Layanan serta peraturan keikutsertaan acara.' : 'I agree to the Terms of Service and event participation rules.' }}</span>
-                    </label>
-                    @error('terms', 'congress') <span class="text-red-500 text-sm mt-1 block">{{ $message }}</span> @enderror
-                </div>
-
-                <div class="mb-6">
-                    <label class="flex items-start gap-3 cursor-pointer">
-                        <input type="checkbox" name="privacy" value="1" required class="mt-1 h-4 w-4 text-primary border-gray-300 rounded" {{ old('privacy') ? 'checked' : '' }}>
-                        <span class="text-gray-600 text-sm" data-i18n="form.privacy">{{ app()->getLocale() === 'id' ? 'Saya menyetujui Kebijakan Privasi dan pemrosesan data pribadi saya.' : 'I agree to the Privacy Policy and the processing of my personal data.' }}</span>
-                    </label>
-                    @error('privacy', 'congress') <span class="text-red-500 text-sm mt-1 block">{{ $message }}</span> @enderror
-                </div>
-
-                <button type="submit" class="w-full bg-highlight hover:bg-highlight/80 text-white font-bold py-4 px-6 rounded-lg transition shadow-md text-lg">
-                    <span data-i18n="hero.registerCongress">{{ __('site.hero.register_congress') }}</span>
-                </button>
-            </form>
-        </div>
-
         <!-- Expo form -->
-        <div x-show="regTab === 'expo'" x-cloak style="display: none;" class="bg-white rounded-lg shadow-md p-8 border border-gray-200">
+        <div class="bg-white rounded-lg shadow-md p-8 border border-gray-200">
                     <p class="text-primary font-medium mb-6" data-i18n="expo.name">{{ __('site.expo.name') }}</p>
             <form action="{{ route('register.expo.store') }}" method="POST" class="registration-form">
                 @csrf
@@ -605,7 +511,7 @@
                             </button>
                         </div>
                         @error('password', 'expo') <span class="text-red-500 text-sm mt-1">{{ $message }}</span> @enderror
-                        <p class="text-xs text-gray-400 mt-1" data-i18n="form.passwordHint">{{ app()->getLocale() === 'id' ? 'Minimal 8 karakter. Dipakai untuk login ke dashboard peserta.' : 'Minimum 8 characters. Used to log in to the participant dashboard.' }}</p>
+                        <p class="text-xs text-gray-400 mt-1" data-i18n="form.passwordHint">{{ app()->getLocale() === 'id' ? 'Minimal 8 karakter. Dipakai untuk login ke dashboard exhibitor.' : 'Minimum 8 characters. Used to log in to the exhibitor dashboard.' }}</p>
                     </div>
                     <div x-data="{ show: false }">
                         <label class="block text-gray-700 font-medium mb-2"><span data-i18n="form.passwordConfirmation">{{ app()->getLocale() === 'id' ? 'Konfirmasi Password' : 'Confirm Password' }}</span> *</label>
@@ -634,9 +540,9 @@
 
                 <div class="mb-6">
                     <label class="block text-gray-700 font-medium mb-2"><span data-i18n="form.registrationType">{{ __('site.form.registration_type') }}</span> *</label>
-                    <select name="registration_type" x-model="expoType" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" required>
+                    <select name="registration_type" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50" required>
                         <option value="" data-i18n="form.selectType">-- {{ __('site.form.select_type') }} --</option>
-                        <option value="exhibitor" data-i18n="form.registrationTypes.exhibitor">{{ __('site.form.registration_types.exhibitor') }}</option>
+                        <option value="exhibitor" selected data-i18n="form.registrationTypes.exhibitor">{{ __('site.form.registration_types.exhibitor') }}</option>
                     </select>
                     @error('registration_type', 'expo') <span class="text-red-500 text-sm mt-1">{{ $message }}</span> @enderror
                 </div>
@@ -780,31 +686,11 @@ function countdown() {
 }
 </script>
 
+{{-- Auto-scroll to #register and contact after a validation error redirect --}}
+@if($errors->getBag('expo')->any() || $errors->getBag('contact')->any())
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const selectedBooth = localStorage.getItem('selectedExpoBooth');
-        const boothSelect = document.querySelector('select[name="booth_number"]');
-        const expoTab = document.getElementById('regTypeExpo');
-
-        if (!selectedBooth || !boothSelect) {
-            return;
-        }
-
-        boothSelect.value = selectedBooth;
-        localStorage.removeItem('selectedExpoBooth');
-        expoTab?.click();
-    });
-</script>
-
-{{-- Auto-scroll to #register and open the right tab after a validation error redirect --}}
-@if($errors->getBag('congress')->any() || $errors->getBag('expo')->any() || $errors->getBag('contact')->any())
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        @if($errors->getBag('congress')->any())
-            document.getElementById('regTypeCongress')?.click();
-            document.getElementById('register')?.scrollIntoView();
-        @elseif($errors->getBag('expo')->any())
-            document.getElementById('regTypeExpo')?.click();
+        @if($errors->getBag('expo')->any())
             document.getElementById('register')?.scrollIntoView();
         @elseif($errors->getBag('contact')->any())
             document.getElementById('contact')?.scrollIntoView();

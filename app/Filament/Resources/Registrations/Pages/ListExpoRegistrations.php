@@ -15,7 +15,7 @@ class ListExpoRegistrations extends ListRecords
 
     public function getTitle(): string
     {
-        return 'Registrasi Peserta Pameran';
+        return 'Registrasi Exhibitor';
     }
 
     protected function getHeaderActions(): array

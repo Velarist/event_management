@@ -1,14 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'Check-in Peserta | Panitia')
+@section('title', 'Check-in Exhibitor | Panitia')
 
 @section('content')
 <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <h1 class="text-2xl font-bold text-gray-900 mb-2 text-center">Check-in Peserta</h1>
-    <p class="text-gray-500 text-sm text-center mb-8">Arahkan kamera ke QR code peserta, atau ketik kode secara manual.</p>
+    <h1 class="text-2xl font-bold text-gray-900 mb-2 text-center">Check-in Exhibitor</h1>
+    <p class="text-gray-500 text-sm text-center mb-8">Arahkan kamera ke QR code exhibitor, atau ketik kode secara manual.</p>
 
     <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100 mb-6">
         <div id="qr-reader" class="w-full rounded-xl overflow-hidden"></div>
+        <select id="camera-select" class="hidden mt-3 w-full border-gray-300 rounded-lg shadow-sm text-sm" aria-label="Pilih kamera"></select>
+        <label for="qr-file" class="mt-4 block text-gray-700 font-medium mb-2">Atau pindai dari gambar QR</label>
+        <input id="qr-file" type="file" accept="image/*" class="block w-full text-sm text-gray-600">
+        <div id="qr-file-reader" class="hidden"></div>
     </div>
 
     <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100 mb-6">
@@ -21,13 +25,13 @@
     </div>
 
     <div id="profile" class="hidden bg-white rounded-2xl shadow-xl p-6 border border-gray-100 mb-6">
-        <h2 class="text-xl font-bold text-gray-900 mb-4">Profil Peserta</h2>
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Profil Exhibitor</h2>
         <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <div><dt class="text-gray-500">Nama</dt><dd id="profile-name" class="font-semibold text-gray-900"></dd></div>
             <div><dt class="text-gray-500">Email</dt><dd id="profile-email" class="font-semibold text-gray-900"></dd></div>
             <div><dt class="text-gray-500">Telepon</dt><dd id="profile-phone" class="font-semibold text-gray-900"></dd></div>
             <div><dt class="text-gray-500">Event</dt><dd id="profile-event" class="font-semibold text-gray-900"></dd></div>
-            <div><dt class="text-gray-500">Institusi/Perusahaan</dt><dd id="profile-institution" class="font-semibold text-gray-900"></dd></div>
+            <div><dt class="text-gray-500">Brand</dt><dd id="profile-institution" class="font-semibold text-gray-900"></dd></div>
             <div><dt class="text-gray-500">Status</dt><dd id="profile-status" class="font-semibold text-gray-900"></dd></div>
             <div><dt class="text-gray-500">Nomor Booth</dt><dd id="profile-booth" class="font-semibold text-gray-900"></dd></div>
         </dl>
@@ -42,7 +46,7 @@
 <div id="confirm-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/60 px-4" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
     <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
         <h2 id="confirm-modal-title" class="text-xl font-bold text-gray-900">Konfirmasi Check-in</h2>
-        <p class="mt-2 text-sm text-gray-600">Pastikan data peserta sesuai sebelum melanjutkan.</p>
+        <p class="mt-2 text-sm text-gray-600">Pastikan data exhibitor sesuai sebelum melanjutkan.</p>
         <div class="mt-5 rounded-xl bg-gray-50 p-4 text-sm">
             <p><span class="text-gray-500">Nama:</span> <strong id="modal-name"></strong></p>
             <p class="mt-2"><span class="text-gray-500">Email:</span> <strong id="modal-email"></strong></p>
@@ -72,6 +76,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
     let isSubmitting = false;
     let pendingCode = null;
+    let lastScan = { code: null, at: 0 };
 
     function showResult(status, message) {
         resultBox.classList.remove('hidden', 'bg-green-50', 'text-green-700', 'border-green-200', 'bg-yellow-50', 'text-yellow-700', 'border-yellow-200', 'bg-red-50', 'text-red-700', 'border-red-200');
@@ -147,8 +152,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (e) {
             showResult('error', 'Gagal menghubungi server. Coba lagi.');
         } finally {
-            // Small cooldown so the same scan doesn't fire repeatedly
-            setTimeout(() => { isSubmitting = false; }, 2000);
+            isSubmitting = false;
         }
     }
 
@@ -205,24 +209,61 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    // Pindai dari file gambar (screenshot / lampiran email)
+    document.getElementById('qr-file').addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file) return;
+        if (!window.Html5Qrcode) {
+            showResult('error', 'Pemindai QR gagal dimuat. Gunakan input manual.');
+            return;
+        }
+
+        new Html5Qrcode('qr-file-reader').scanFile(file, false)
+            .then((text) => lookupCode(text.trim().toUpperCase()))
+            .catch(() => showResult('error', 'QR tidak terbaca dari gambar ini.'))
+            .finally(() => { this.value = ''; });
+    });
+
     // Camera scanner
     if (window.Html5Qrcode) {
         const scanner = new Html5Qrcode('qr-reader');
+        const select = document.getElementById('camera-select');
+        const virtual = /obs|virtual|snap camera|manycam|droidcam|iriun|epoccam/i;
+        const back = /back|rear|environment|belakang/i;
+
+        const onScan = (decodedText) => {
+            // Kamera membaca QR yang sama berkali-kali: abaikan selama 2 detik.
+            const code = decodedText.trim();
+            if (code === lastScan.code && Date.now() - lastScan.at < 2000) return;
+            lastScan = { code, at: Date.now() };
+            lookupCode(code);
+        };
+        const startCamera = (id) => scanner.start(id, { fps: 10, qrbox: 220 }, onScan, () => {})
+            .catch(() => showResult('error', 'Tidak bisa mengakses kamera. Pilih kamera lain atau gunakan input manual.'));
+
         Html5Qrcode.getCameras().then(cameras => {
             if (! cameras || ! cameras.length) {
                 showResult('error', 'Kamera tidak tersedia di perangkat ini. Gunakan input manual.');
                 return;
             }
 
-            const cameraId = cameras[cameras.length - 1].id;
-            scanner.start(
-                cameraId,
-                { fps: 10, qrbox: 220 },
-                (decodedText) => lookupCode(decodedText.trim()),
-                () => {}
-            ).catch(() => {
-                showResult('error', 'Tidak bisa mengakses kamera. Gunakan input manual di bawah.');
+            // Urutan: pilihan terakhir petugas, kamera belakang, kamera asli, apa pun yang ada.
+            const real = cameras.filter((camera) => ! virtual.test(camera.label));
+            const saved = cameras.find((camera) => camera.id === localStorage.getItem('checkinCamera'));
+            const chosen = saved || real.find((camera) => back.test(camera.label)) || real[0] || cameras[0];
+
+            cameras.forEach((camera, index) => select.add(new Option(camera.label || `Kamera ${index + 1}`, camera.id)));
+            select.value = chosen.id;
+            select.classList.toggle('hidden', cameras.length < 2);
+            select.addEventListener('change', () => {
+                localStorage.setItem('checkinCamera', select.value);
+                select.disabled = true;
+                (scanner.isScanning ? scanner.stop() : Promise.resolve())
+                    .then(() => startCamera(select.value))
+                    .finally(() => { select.disabled = false; });
             });
+
+            startCamera(chosen.id);
         }).catch(() => {
             showResult('error', 'Kamera tidak tersedia di perangkat ini. Gunakan input manual.');
         });
